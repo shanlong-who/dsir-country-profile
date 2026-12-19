@@ -1,0 +1,16 @@
+project:
+  type: default
+  output-dir: outputs
+  render:
+    - country-profile.qmd
+execute:
+  echo: false
+  cache: false
+  error: false
+  message: false
+format:
+  html:
+    theme: none
+    embed-resources: true
+    toc: false
+    anchor-sections: false

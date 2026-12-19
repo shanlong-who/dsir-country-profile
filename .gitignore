@@ -1,0 +1,13 @@
+.Rproj.user/
+.Rhistory
+.RData
+.quarto/
+outputs/
+*_files/
+renv/library/
+renv/staging/
+**/*.quarto_ipynb
+data/local/
+assets/logo.png
+.Renviron
+.Renviron.*

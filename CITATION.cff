@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite this template separately from DSIR and the data providers."
+type: software
+title: "DSIR Country Health Profile"
+authors:
+  - family-names: "Ding"
+    given-names: "Shanlong"
+    orcid: "https://orcid.org/0000-0001-9048-6670"
+abstract: "A parameterized Quarto template for national health indicators with UNICEF and World Bank examples and optional live queries."
+keywords:
+  - Quarto
+  - global health
+  - R
+  - DSIR
+version: "1.0.0"
+date-released: 2026-12-19
+repository-code: "https://github.com/shanlong-who/dsir-country-profile"
+url: "https://shanlong-who.github.io/dsir-country-profile/"
+license: MIT

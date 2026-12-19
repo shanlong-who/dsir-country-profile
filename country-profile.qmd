@@ -1,0 +1,44 @@
+---
+pagetitle: "Country health profile | DSIR"
+lang: en
+params:
+  iso3: "PHL"
+  data_mode: "offline"
+  year_from: 2015
+  year_to: 2025
+---
+
+```{r}
+#| label: prepare
+#| include: false
+source("R/data.R")
+source("R/charts.R")
+source("R/report.R")
+
+request <- profile_request(params$iso3, params$data_mode, params$year_from, params$year_to)
+profile <- load_profile(request)
+country <- request$country$name_short
+regions <- c(WPR = "Western Pacific Region", SEAR = "South-East Asia Region",
+             AFR = "African Region", AMR = "Region of the Americas",
+             EUR = "European Region", EMR = "Eastern Mediterranean Region")
+region <- regions[[request$country$who_region]]
+mode.label <- if (request$mode == "live") "Live query" else if (request$bundled) "Offline snapshot" else "Saved query"
+provider <- if (request$bundled) "UNICEF Data Warehouse · World Bank WDI" else "WHO GHO · DSIR"
+notes <- if (request$bundled) unique(na.omit(profile$grid$note)) else character()
+notes <- notes[nzchar(notes)]
+period <- paste(unique(range(request$years)), collapse = "–")
+retrieved <- paste(unique(substr(profile$grid$retrieved_at, 1, 10)), collapse = ", ")
+available <- sum(!is.na(profile$grid$value_num))
+common <- profile$common
+common.label <- if (is.na(common)) "No common year" else paste("Common year ·", common)
+common.view <- if (is.na(common)) "" else paste0(
+  '<div class="common"><p>', common, ' is the latest year with all five estimates. ',
+  'Trends in this table end in ', common, '.</p>', summary_table(profile, rep(common, 5)), '</div>')
+```
+
+```{r}
+#| label: report
+#| results: asis
+page <- htmlTemplate("assets/report.html", document_ = FALSE, env = environment())
+cat("\n\n```{=html}\n", as.character(page), "\n```\n", sep = "")
+```

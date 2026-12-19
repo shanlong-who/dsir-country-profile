@@ -1,0 +1,5 @@
+* text=auto eol=lf
+data/example/*.csv -text whitespace=cr-at-eol
+data/sources.csv -text whitespace=cr-at-eol
+*.png binary
+assets/outlines.tsv -text whitespace=cr-at-eol

@@ -1,0 +1,35 @@
+- id: MCV2
+  offline_id: IM_MCV2
+  title: Measles, second dose
+  producer: WHO/UNICEF (WUENIC)
+  unit: coverage (%)
+  selection: WHO/UNICEF estimates by the locally recommended age.
+- id: WHS4_100
+  offline_id: IM_DTP3
+  title: DTP, third dose
+  producer: WHO/UNICEF (WUENIC)
+  unit: coverage (%)
+  selection: WHO/UNICEF estimates among one-year-olds.
+- id: MDG_0000000007
+  offline_id: CME_MRY0T4
+  title: Under-five mortality
+  producer: UN IGME
+  unit: per 1,000 live births
+  selection: Both sexes, under five years, all wealth groups.
+  dim1: SEX_BTSX
+  dim2: AGEGROUP_YEARSUNDER5
+  dim3: WEALTHQUINTILE_TOTL
+- id: WHOSIS_000003
+  offline_id: CME_MRM0
+  title: Neonatal mortality
+  producer: UN IGME
+  unit: per 1,000 live births
+  selection: Both sexes, days 0–27.
+  dim1: SEX_BTSX
+  dim2: AGEGROUP_DAYS0-27
+- id: MDG_0000000020
+  offline_id: SH.TBS.INCD
+  title: Tuberculosis incidence
+  producer: WHO Global TB Programme
+  unit: per 100,000 people per year
+  selection: Estimated annual incidence, all ages.
