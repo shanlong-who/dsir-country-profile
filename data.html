@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/site.css">
+<title>Sources and rights · DSIR</title>
+<article class="wrap"><a href="index.html">← Country health profiles</a>
+<p><a href="downloads/dsir-country-profile.zip" download>Download project ZIP ↓</a></p>
+<h1 id="country-health-profiles-data-sources-and-reuse">Country health
+profiles · Data sources and reuse</h1>
+<p>The MIT licence in LICENSE covers the original software, templates
+and website code. The CSVs, annual estimates, charts, screenshots and
+rendered profiles retain the source-specific conditions below. Include
+the applicable credits, source links, terms, modification history and
+notices when sharing them. Avoid suggestions of endorsement. No rights
+to institutional marks are granted.</p>
+<h2 id="immunization">Immunization</h2>
+<p>UNICEF Data Warehouse, Immunisation. WHO/UNICEF estimates of national
+immunization coverage (WUENIC), 2025 revision. <a
+href="https://data.unicef.org/resources/dataset/immunization/">Immunization
+dataset</a>. MCV2 and DTP3, indicators IM_MCV2 and IM_DTP3. Accessed 19
+December 2026 UTC. <a
+href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0
+IGO</a>.</p>
+<h2 id="child-survival">Child survival</h2>
+<p>UNICEF Data Warehouse, Child Mortality. United Nations Inter-agency
+Group for Child Mortality Estimation (UN IGME). <a
+href="https://data.unicef.org/resources/dataset/under-five-mortality-data/">Under-five
+mortality rate</a> and <a
+href="https://data.unicef.org/resources/dataset/neonatal-mortality-data/">neonatal
+mortality rate</a>, indicators CME_MRY0T4 and CME_MRM0. Both sexes,
+total wealth group. Accessed 19 December 2026 UTC. <a
+href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0
+IGO</a>. Retain country-specific notes. For PRK the data provider
+records that the UN IGME estimates are not national official statistics.
+The original note is preserved in the relevant CSV rows.</p>
+<h2 id="tuberculosis">Tuberculosis</h2>
+<p>The World Bank: World Development Indicators: Global Tuberculosis
+Report, World Health Organization (WHO). <a
+href="https://data.worldbank.org/indicator/SH.TBS.INCD">Incidence of
+tuberculosis per 100,000 people</a>, SH.TBS.INCD. WDI file updated 11
+November 2026, accessed 19 December 2026 UTC. <a
+href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and <a
+href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">World
+Bank dataset terms</a>. Retain this credit and the terms link with
+further distributions. The WDI series supplies point estimates only.</p>
+<h2 id="selection-and-changes">Selection and changes</h2>
+<p>Country selection covers the Philippines, Lao PDR, Viet Nam and DPR
+Korea. Each profile identifies its country and ISO3 code. The project
+selects national observations for 2015–2025, aligns indicator years on a
+complete grid, standardizes column names and records gaps explicitly. No
+missing observations or bounds are inferred. CSVs retain source
+precision within numeric serialization. Reports round values for display
+and add charts and summaries. The project authors are responsible for
+these transformations. The <a href="reports/sources.csv">source
+register</a> records source identifiers, query URLs, provenance, terms,
+retrieval timestamps and SHA-256 fingerprints. Preserve prior notices
+and modification histories. Rights in software, marks and other assets
+are separate.</p>
+<h2 id="reuse-and-provenance">Reuse and provenance</h2>
+<p>See the <a
+href="https://data.unicef.org/data-for-action/unicef-indicators-on-the-state-of-children-and-women-now-100-percent-open-data-compliant/">UNICEF
+open data policy for these indicators</a> and the dataset links above.
+The Philippines screenshot shows the opening section of the derived
+report. The report archive includes the register as sources.csv. The
+source project keeps it under data/. Each SHA-256 value in the register
+identifies the respective original input file. Each country CSV also has
+a separate checksum.</p>
+<p>The four short labels, ISO3 codes and region identifiers are included
+for display. Country outlines are adapted from <a
+href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/">Natural
+Earth, Admin 0 Countries, 1:50m</a>, version 5.1.1, converted to SVG
+paths for illustration. The <a
+href="https://www.naturalearthdata.com/about/terms-of-use/">map data are
+public domain</a>. A missing outline leaves the country name in
+place.</p>
+<h2 id="local-queries">Local queries</h2>
+<p>The optional live workflow uses DSIR and the <a
+href="https://www.who.int/data/gho/info/gho-odata-api">WHO GHO OData
+API</a>. Live data can differ in coverage, revision and methodology.
+Local queries, saved copies and derived reports are outside the offline
+data licences. Check the <a
+href="https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions">WHO
+dataset terms</a> and the specific producers’ conditions before sharing
+those results. The public build excludes local data and reports. R,
+Quarto and R packages are installed separately under their own
+licences.</p>
+</article></html>

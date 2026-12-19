@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/site.css">
+<title>Project source · DSIR</title>
+<article class="wrap"><a href="index.html">← Country health profiles</a>
+<p><a href="downloads/dsir-country-profile.zip" download>Download project ZIP ↓</a></p>
+<h1 id="dsir-country-health-profile">DSIR country health profile</h1>
+<p><a
+href="https://shanlong-who.github.io/dsir-country-profile/">Explore the
+examples</a> · <a
+href="https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/dsir-country-profile.zip">Download
+the template</a> · <a
+href="https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/example-reports.zip">Download
+four reports</a></p>
+<p><a href="assets/philippines.png"><img src="assets/philippines.png"
+alt="Philippines report" /></a></p>
+<p>Screenshot adapted from UNICEF Data Warehouse (WHO/UNICEF WUENIC 2025
+revision and UN IGME, <a
+href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0
+IGO</a>) and The World Bank: World Development Indicators: Global
+Tuberculosis Report, World Health Organization (WHO) (<a
+href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a
+href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">World
+Bank dataset terms</a>). Accessed 19 December 2026. The report selects
+national series, aligns years and rounds values for display.</p>
+<p>Explore vaccination, child survival and TB incidence in a single
+report. Try PHL, LAO, VNM or PRK offline, then choose another country
+for a live query. See <a href="data.html">data sources and rights</a>
+before reusing the examples.</p>
+<p>Open <code>dsir-country-profile.Rproj</code> in RStudio. The project
+runs independently of the DSIR source tree. No package checkout, website
+build or account is required. The English report is a single HTML file
+with its styles, charts and outline embedded.</p>
+<h2 id="first-render">First render</h2>
+<p>Install R and the Quarto CLI (or use the version bundled with
+RStudio). The tested environment used R 4.6.2 and Quarto 1.10.18. Once,
+while connected, install the reporting packages into your preferred R
+library.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;rmarkdown&quot;</span>, <span class="st">&quot;knitr&quot;</span>, <span class="st">&quot;quarto&quot;</span>, <span class="st">&quot;htmltools&quot;</span>, <span class="st">&quot;yaml&quot;</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>                   <span class="st">&quot;digest&quot;</span>, <span class="st">&quot;base64enc&quot;</span>))</span></code></pre></div>
+<p>Open <code>country-profile.qmd</code> and click
+<strong>Render</strong>. The default output is
+<code>outputs/country-profile.html</code>. The next click replaces that
+report. Edit the parameters at the top of the document to change the
+country or period.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">params</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="at">  </span><span class="fu">iso3</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;LAO&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="at">  </span><span class="fu">data_mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;offline&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="at">  </span><span class="fu">year_from</span><span class="kw">:</span><span class="at"> </span><span class="dv">2015</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="at">  </span><span class="fu">year_to</span><span class="kw">:</span><span class="at"> </span><span class="dv">2025</span></span></code></pre></div>
+<p>Offline mode reads verified CSV snapshots for PHL, LAO, VNM and PRK.
+Any subrange of 2015–2025 is valid. No DSIR installation is needed for
+this mode. A request outside a snapshot stops with an explanation.
+Opening the HTML does not require R or internet access.</p>
+<h2 id="live-data-and-additional-countries">Live data and additional
+countries</h2>
+<p>Live mode needs DSIR and a connection to WHO GHO. Start with the CRAN
+build.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;DSIR&quot;</span>)</span></code></pre></div>
+<p>Use DSIR 0.15.0 or later. The project attaches 0.15.0 for its country
+lookup only when requesting live data. The offline examples are
+independent of the GHO service. To reproduce the data client in a
+separate R library, install the pinned version.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;remotes&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;shanlong-who/DSIR@a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39&quot;</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>                        <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span></code></pre></div>
+<p>Alternatively, to restore the full recorded environment in a fresh
+copy of the project, install <code>renv</code>, run
+<code>renv::activate()</code> and then <code>renv::restore()</code> from
+the project root. This uses the network. There is no automatic
+restore.</p>
+<p>Choose an ISO3 code supported by <code>DSIR::who_countries</code> and
+change <code>data_mode</code> to <code>"live"</code>. Service
+availability and observation coverage vary. A live render never changes
+a snapshot. An incomplete or failed response stops the render. An
+earlier HTML file may still exist after a failed run. Check the render
+log and the retrieval times in <strong>Sources &amp; data</strong>.</p>
+<p>For separate output names, run these commands in the RStudio Terminal
+from the project root. The optional year pair defaults to 2015 and 2025.
+The same country, mode and dates reuse the same output name.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="ex">Rscript</span> render.R PHL offline</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="ex">Rscript</span> render.R LAO offline 2019 2024</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="ex">Rscript</span> render.R VNM live</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="ex">Rscript</span> render.R PRK offline</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="ex">Rscript</span> save-snapshot.R THA 2015 2025</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="ex">Rscript</span> render.R THA offline</span></code></pre></div>
+<p>The snapshot command performs live queries and writes a new CSV and
+SHA-256 file under <code>data/local/</code>. It refuses to overwrite
+either file. Keep these pairs together without converting line endings.
+Use a fresh project copy when updating a saved query. The four bundled
+examples are protected. The command-line renderer writes live reports to
+<code>outputs/live/</code> and offline reports to <code>outputs/</code>.
+The RStudio Render button uses the same default output name in either
+mode. All local snapshots and outputs are excluded from the public
+build. Check provider terms before sharing results from the live
+service.</p>
+<h2 id="reading-the-report">Reading the report</h2>
+<ul>
+<li>Latest available uses each indicator’s last numeric year. Common
+year uses the most recent intersection of the five year sets. Only the
+overview table changes. If the intersection is empty the second control
+is disabled.</li>
+<li>Each miniature chart has its own vertical scale. Larger mortality
+charts share a scale. Gaps break lines. One observation appears as a
+point. Bounds come from the source. No uncertainty level is
+assumed.</li>
+<li>The availability grid counts numeric indicator–year pairs. It does
+not measure service coverage. An empty result for one endpoint does not
+establish a country’s lack of data in other sources.</li>
+<li>Expand the five source panels to inspect rounded annual values and
+timestamps. The CSV snapshots retain unrounded values. Source links may
+download a larger file or return revisions. Public examples cover
+2015–2025. The last available year is 2025 for immunization and 2024 for
+both mortality indicators and available TB estimates. The WDI series has
+no TB bounds. DPR Korea has no TB estimates in this extract. Lao PDR has
+no MCV2 rows for 2015–2016. Its 2017 value is zero.</li>
+</ul>
+<h2 id="data-and-code">Data and code</h2>
+<ul>
+<li>The offline CSVs use UNICEF and World Bank WDI. See <a
+href="data.html">data sources and rights</a> and the <a
+href="reports/sources.csv">source register</a>. The MIT licence covers
+original software. Each dataset retains its own terms.</li>
+<li>To rebuild the examples, save each unique input from the register in
+a separate folder under its listed file name. Run
+<code>Rscript data-raw/rebuild-examples.R INPUT_FOLDER NEW_OUTPUT_FOLDER</code>.
+This requires the exact source bytes. Provider updates will stop the
+check. Rendering the bundled CSVs requires no new downloads.</li>
+<li><code>config/indicators.yml</code> lists codes, units and population
+filters in report order. Absent dimensions must be empty. Mortality
+series select both sexes and the stated age groups. Under-five mortality
+also selects all wealth groups. The report layout is designed for these
+five specific indicators.</li>
+<li><code>R/data.R</code> validates requests, response status, unique
+annual keys, estimates and bounds. Missing numeric values stay missing.
+<code>R/charts.R</code> produces SVG. <code>R/report.R</code> builds
+tables and text. <code>assets/report.html</code> and
+<code>assets/profile.css</code> control layout.</li>
+<li>Run <code>Rscript tests/check.R</code> from the project root for
+offline regression tests. Pinning software cannot freeze a live data
+service. Retain the CSV pair for reproducible offline work.</li>
+</ul>
+<h2 id="rebuild-the-example-site">Rebuild the example site</h2>
+<p>In a separate build copy, install the reporting packages above and
+the R package <code>zip</code>. Run
+<code>Rscript website/build.R &lt;new-output-directory&gt;</code> from
+the project root. Use an empty destination outside this project. The
+build uses only the four snapshots. The resulting directory includes the
+English, Chinese and French landing pages, four English reports, the
+source template, example reports and SHA-256 checksums. No account or
+publishing credentials are used.</p>
+</article></html>
