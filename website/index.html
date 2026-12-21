@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{t$name}} · DSIR</title>
-<meta name="description" content="{{t$lead}}">
+{{HTML(meta)}}
 <link rel="stylesheet" href="{{up}}assets/site.css">
 </head>
 <body>
@@ -12,7 +11,7 @@
 <header class="wrap">
 <a class="logo" href="{{dsir}}index.html">DSIR</a>
 <span class="product">{{t$name}}</span>
-<nav aria-label="Language">{{HTML(languages)}}</nav>
+<nav aria-label="{{t$language}}">{{HTML(languages)}}</nav>
 </header>
 <main id="main">
 <div class="hero">
@@ -31,7 +30,7 @@
 </div>
 </div>
 <section class="wrap" id="reports">
-<div class="eyebrow">{{t$eyebrow}} &nbsp; / &nbsp; 2015–2025</div>
+<div class="eyebrow">{{t$eyebrow}} &nbsp; / &nbsp; <span>2015–2025</span></div>
 <h2>{{t$heading}}</h2>
 <p class="sub">{{t$note}}</p>
 <div class="cards">{{HTML(cards)}}</div>
@@ -48,6 +47,11 @@
 <h2>{{t$two}}</h2>
 <div class="mode"><h3>{{t$offline}}</h3><p>{{t$description1}}</p><code>Rscript render.R LAO offline</code></div>
 <div class="mode"><h3>{{t$live}}</h3><p>{{t$description2}}</p><code>Rscript render.R THA live</code></div>
+</section>
+<section class="wrap feedback">
+<h2>{{t$question}}</h2>
+<p>{{t$explain}}</p>
+<a href="https://github.com/shanlong-who/DSIR/issues/new?template=use-case.yml">{{t$respond}} ↗</a>
 </section>
 </main>
 <footer class="wrap">

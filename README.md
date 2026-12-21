@@ -1,6 +1,6 @@
 # DSIR country health profile
 
-[Explore the examples](https://shanlong-who.github.io/dsir-country-profile/) · [Download the template](https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/dsir-country-profile.zip) · [Download four reports](https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/example-reports.zip)
+[Explore the examples](https://shanlong-who.github.io/dsir-country-profile/) · [Download the template](https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/dsir-country-profile.zip) · [Download four reports](https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/example-reports.zip) · [Release archive](https://github.com/shanlong-who/dsir-country-profile/releases)
 
 [![Philippines report](website/philippines.png)](website/philippines.png)
 
@@ -45,25 +45,14 @@ Opening the HTML does not require R or internet access.
 
 ## Live data and additional countries
 
-Live mode needs DSIR and a connection to WHO GHO. Start with the CRAN build.
+For live queries, install [DSIR 1.0.0 from CRAN](https://CRAN.R-project.org/package=DSIR).
+This template uses the legacy WHO GHO OData API explicitly. It needs an
+internet connection.
 
 ```r
 install.packages("DSIR")
+packageVersion("DSIR")
 ```
-
-Use DSIR 0.15.0 or later. The project attaches 0.15.0 for its country lookup
-only when requesting live data. The offline examples are independent of the GHO service.
-To reproduce the data client in a separate R library, install the pinned version.
-
-```r
-install.packages("remotes")
-remotes::install_github("shanlong-who/DSIR@a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39",
-                        upgrade = "never")
-```
-
-Alternatively, to restore the full recorded environment in a fresh copy of
-the project, install `renv`, run `renv::activate()` and then `renv::restore()`
-from the project root. This uses the network. There is no automatic restore.
 
 Choose an ISO3 code supported by `DSIR::who_countries` and change `data_mode` to
 `"live"`. Service availability and observation coverage vary. A live render
@@ -92,6 +81,24 @@ live reports to `outputs/live/` and offline reports to `outputs/`.
 The RStudio Render button uses the same default output name in either mode.
 All local snapshots and outputs are excluded from the public build.
 Check provider terms before sharing results from the live service.
+
+## Reproduce an earlier environment
+
+Existing installations of DSIR 0.15.0 remain supported. With that version,
+the template attaches the package during live queries for the country lookup.
+New installations should use the CRAN instructions above.
+
+To reproduce the data client in a separate R library, install the pinned version.
+
+```r
+install.packages("remotes")
+remotes::install_github("shanlong-who/DSIR@a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39",
+                        upgrade = "never")
+```
+
+Alternatively, to restore the full recorded environment in a fresh copy of
+the project, install `renv`, run `renv::activate()` and then `renv::restore()`
+from the project root. This uses the network. There is no automatic restore.
 
 ## Reading the report
 
@@ -137,8 +144,16 @@ Check provider terms before sharing results from the live service.
 ## Rebuild the example site
 
 In a separate build copy, install the reporting packages above and the R
-package `zip`. Run `Rscript website/build.R <new-output-directory>` from the
-project root. Use an empty destination outside this project. The build uses
+packages `jsonlite` and `zip`. Run `Rscript website/build.R <new-output-directory>` from the
+project root. Choose a new directory outside this project. The build uses
 only the four snapshots. The resulting directory includes the English, Chinese
 and French landing pages, four English reports, the source template, example
-reports and SHA-256 checksums. No account or publishing credentials are used.
+reports, SHA-256 checksums and a sitemap. With `xml2` installed, run
+`Rscript tests/check-site.R <output-directory>` to verify the generated
+pages and downloads offline. No account or publishing credentials are used.
+
+The site uses reviewed sharing images of the Philippines example. To preview
+replacement images, install `processx` and run
+`Rscript website/share.R <chromium-executable> <new-external-directory>`.
+Review the layout, source notices and rights before replacing any image and
+its SHA-256 in `tests/verify-public.R`. No browser is needed for a normal build.

@@ -1,5 +1,6 @@
 # Run from a clean project copy with an external destination.
 library(yaml)
+library(jsonlite)
 library(htmltools)
 library(digest)
 library(quarto)
@@ -8,6 +9,7 @@ library(rmarkdown)
 source("R/data.R")
 source("R/charts.R")
 source("tests/verify-public.R")
+source("website/metadata.R")
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 1) stop("Usage: Rscript website/build.R NEW_DIRECTORY")
@@ -24,17 +26,12 @@ copy_asset <- function(file) {
 }
 copy_asset("website/philippines.png")
 copy_asset("website/site.css")
+for (language in names(labels)) copy_asset(file.path("website", share_image(language)))
 
 codes <- c("PHL", "LAO", "VNM", "PRK")
 profiles <- setNames(lapply(codes, function(code) load_profile(profile_request(code))), codes)
-for (code in codes) {
-  name <- paste0(code, ".html")
-  quarto_render("country-profile.qmd", output_file = name,
-                execute_params = list(iso3 = code, data_mode = "offline",
-                                      year_from = 2015, year_to = 2025), quiet = TRUE)
-  stopifnot(file.copy(file.path("outputs", name), file.path(out, "reports", name)))
-}
 
+# Archive before rendering. Quarto can append a pattern to .gitignore.
 # Keep local sessions, extra snapshots and generated output out of the template.
 members <- c("README.md", "NEWS.md", "CITATION.cff", "LICENSE", "DATA-SOURCES.md",
              "dsir-country-profile.Rproj", "_quarto.yml", "country-profile.qmd",
@@ -46,10 +43,21 @@ members <- c("README.md", "NEWS.md", "CITATION.cff", "LICENSE", "DATA-SOURCES.md
              paste0("data/example/", codes, ".csv"),
              paste0("data/example/", codes, ".csv.sha256"),
              "website/build.R", "website/site.css", "website/philippines.png",
-             "website/index.html", "website/languages.yml")
+             "website/index.html", "website/languages.yml", "website/metadata.R",
+             "website/share.R", paste0("website/", share_image(names(labels))),
+             "tests/check-site.R")
 stopifnot(all(file.exists(members)), !anyDuplicated(members))
 downloads <- file.path(out, "downloads")
 zip::zip(file.path(downloads, "dsir-country-profile.zip"), members, mode = "mirror")
+
+for (code in codes) {
+  name <- paste0(code, ".html")
+  quarto_render("country-profile.qmd", output_file = name,
+                execute_params = list(iso3 = code, data_mode = "offline",
+                                      year_from = 2015, year_to = 2025), quiet = TRUE)
+  report_page(code, out)
+}
+
 notices <- c("DATA-SOURCES.md", "data/sources.csv", "LICENSE")
 stopifnot(all(file.copy(notices, file.path(out, "reports"))))
 reports <- c(paste0(codes, ".html"), basename(notices))
@@ -65,8 +73,11 @@ writeLines(paste(vapply(zips, snapshot_hash, ""), basename(zips), sep = "  "),
            file.path(downloads, "SHA256SUMS.txt"))
 
 # The source and provenance pages also work as local files.
-info_page <- function(source, name, title) {
+info_page <- function(source, name, title, description) {
   md <- paste(readLines(source, encoding = "UTF-8"), collapse = "\n")
+  md <- gsub(paste0("](", base.url, ")"), "](index.html)", md, fixed = TRUE)
+  release <- paste0(project[["repository-code"]], "/releases/latest/download/")
+  md <- gsub(paste0("](", release), "](downloads/", md, fixed = TRUE)
   md <- gsub("website/philippines.png", "assets/philippines.png", md, fixed = TRUE)
   md <- gsub("DATA-SOURCES.md", "data.html", md, fixed = TRUE)
   md <- gsub("](data/sources.csv)", "](reports/sources.csv)", md, fixed = TRUE)
@@ -74,23 +85,19 @@ info_page <- function(source, name, title) {
   body <- tempfile(fileext = ".html")
   writeLines(md, temp, useBytes = TRUE)
   pandoc_convert(temp, to = "html", output = body)
-  writeLines(c('<!doctype html><html lang="en"><meta charset="utf-8">',
+  writeLines(c('<!doctype html><html lang="en"><head><meta charset="utf-8">',
                '<meta name="viewport" content="width=device-width, initial-scale=1">',
                '<link rel="stylesheet" href="assets/site.css">',
-               paste0('<title>', title, ' · DSIR</title>'),
+               page_meta(title, description, name), '</head><body>',
                '<article class="wrap"><a href="index.html">← Country health profiles</a>',
-               '<p><a href="downloads/dsir-country-profile.zip" download>Download project ZIP ↓</a></p>',
-               readLines(body, encoding = "UTF-8"), '</article></html>'),
+               if (name == "data.html") '<p><a href="downloads/dsir-country-profile.zip" download>Download project ZIP ↓</a></p>',
+               readLines(body, encoding = "UTF-8"), '</article></body></html>'),
              file.path(out, name), useBytes = TRUE)
 }
-info_page("README.md", "source.html", "Project source")
-info_page("DATA-SOURCES.md", "data.html", "Sources and rights")
-
-translations <- read_yaml("website/languages.yml")
-prefixes <- c(en = "", zh = "zh/", fr = "fr/")
-labels <- c(en = "English", zh = "简体中文", fr = "Français")
-tags.lang <- c(en = "en", zh = "zh-CN", fr = "fr")
-page_url <- function(language) paste0(prefixes[[language]], "index.html")
+info_page("README.md", "source.html", "Run the country health profile template · DSIR",
+          "Render an offline report with R and Quarto or install DSIR from CRAN for live WHO GHO queries.")
+info_page("DATA-SOURCES.md", "data.html", "Country health profiles and data reuse · DSIR",
+          "Check UNICEF and World Bank sources, licences, changes and attribution for four example reports.")
 
 build_page <- function(language) {
   t <- translations[[language]]
@@ -122,11 +129,13 @@ build_page <- function(language) {
     paste0('<li><h3><span>0', i, '</span>', t[[paste0("step", i)]],
            '</h3><p>', t[[paste0("body", i)]], '</p></li>')
   }, ""))
-  page <- htmlTemplate("website/index.html", document_ = FALSE, lang = lang,
+  meta <- page_meta(t$meta, t$lead, prefixes[[language]], language, translated = TRUE)
+  page <- htmlTemplate("website/index.html", document_ = FALSE, lang = lang, meta = meta,
                        t = t, up = up, dsir = dsir, stamp = stamp,
                        languages = languages, cards = cards, steps = steps)
   writeLines(as.character(page), file.path(out, page_url(language)), useBytes = TRUE)
 }
 for (language in names(labels)) build_page(language)
-file.create(file.path(out, ".nojekyll"))
+write_sitemap(codes, out)
+stopifnot(file.create(file.path(out, ".nojekyll")))
 message("Site and downloads ready in ", out)
