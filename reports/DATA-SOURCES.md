@@ -24,7 +24,7 @@ Country selection covers the Philippines, Lao PDR, Viet Nam and DPR Korea. Each 
 
 ## Reuse and provenance
 
-See the [UNICEF open data policy for these indicators](https://data.unicef.org/data-for-action/unicef-indicators-on-the-state-of-children-and-women-now-100-percent-open-data-compliant/) and the dataset links above. The Philippines screenshot shows the opening section of the derived report. The report archive includes the register as sources.csv. The source project keeps it under data/. Each SHA-256 value in the register identifies the respective original input file. Each country CSV also has a separate checksum.
+See the [UNICEF open data policy for these indicators](https://data.unicef.org/data-for-action/unicef-indicators-on-the-state-of-children-and-women-now-100-percent-open-data-compliant/) and the dataset links above. The Philippines screenshot shows the opening section of the derived report. The English, Chinese and French sharing images combine that screenshot with a translated heading and credits. The report archive includes the register as sources.csv. The source project keeps it under data/. Each SHA-256 value in the register identifies the respective original input file. Each country CSV also has a separate checksum.
 
 The four short labels, ISO3 codes and region identifiers are included for display.
 Country outlines are adapted from [Natural Earth, Admin 0 Countries, 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/), version 5.1.1, converted to SVG paths for illustration. The [map data are public domain](https://www.naturalearthdata.com/about/terms-of-use/). A missing outline leaves the country name in place.

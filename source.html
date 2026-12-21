@@ -1,17 +1,33 @@
-<!doctype html><html lang="en"><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="assets/site.css">
-<title>Project source · DSIR</title>
+<title>Run the country health profile template · DSIR</title>
+<meta name="description" content="Render an offline report with R and Quarto or install DSIR from CRAN for live WHO GHO queries."/>
+<link rel="canonical" href="https://shanlong-who.github.io/dsir-country-profile/source.html"/>
+<meta property="og:url" content="https://shanlong-who.github.io/dsir-country-profile/source.html"/>
+<meta property="og:title" content="Run the country health profile template · DSIR"/>
+<meta property="og:description" content="Render an offline report with R and Quarto or install DSIR from CRAN for live WHO GHO queries."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="DSIR Country Health Profile"/>
+<meta property="og:locale" content="en_US"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Run the country health profile template · DSIR"/>
+<meta name="twitter:description" content="Render an offline report with R and Quarto or install DSIR from CRAN for live WHO GHO queries."/>
+<meta property="og:image" content="https://shanlong-who.github.io/dsir-country-profile/assets/share-en.png"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:alt" content="Quarto template with the Philippines report showing vaccination, child survival and tuberculosis estimates."/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:image" content="https://shanlong-who.github.io/dsir-country-profile/assets/share-en.png"/>
+<meta name="twitter:image:alt" content="Quarto template with the Philippines report showing vaccination, child survival and tuberculosis estimates."/>
+</head><body>
 <article class="wrap"><a href="index.html">← Country health profiles</a>
-<p><a href="downloads/dsir-country-profile.zip" download>Download project ZIP ↓</a></p>
 <h1 id="dsir-country-health-profile">DSIR country health profile</h1>
-<p><a
-href="https://shanlong-who.github.io/dsir-country-profile/">Explore the
-examples</a> · <a
-href="https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/dsir-country-profile.zip">Download
-the template</a> · <a
-href="https://github.com/shanlong-who/dsir-country-profile/releases/latest/download/example-reports.zip">Download
-four reports</a></p>
+<p><a href="index.html">Explore the examples</a> · <a
+href="downloads/dsir-country-profile.zip">Download the template</a> · <a
+href="downloads/example-reports.zip">Download four reports</a> · <a
+href="https://github.com/shanlong-who/dsir-country-profile/releases">Release
+archive</a></p>
 <p><a href="assets/philippines.png"><img src="assets/philippines.png"
 alt="Philippines report" /></a></p>
 <p>Screenshot adapted from UNICEF Data Warehouse (WHO/UNICEF WUENIC 2025
@@ -55,21 +71,12 @@ this mode. A request outside a snapshot stops with an explanation.
 Opening the HTML does not require R or internet access.</p>
 <h2 id="live-data-and-additional-countries">Live data and additional
 countries</h2>
-<p>Live mode needs DSIR and a connection to WHO GHO. Start with the CRAN
-build.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;DSIR&quot;</span>)</span></code></pre></div>
-<p>Use DSIR 0.15.0 or later. The project attaches 0.15.0 for its country
-lookup only when requesting live data. The offline examples are
-independent of the GHO service. To reproduce the data client in a
-separate R library, install the pinned version.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;remotes&quot;</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;shanlong-who/DSIR@a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39&quot;</span>,</span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>                        <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span></code></pre></div>
-<p>Alternatively, to restore the full recorded environment in a fresh
-copy of the project, install <code>renv</code>, run
-<code>renv::activate()</code> and then <code>renv::restore()</code> from
-the project root. This uses the network. There is no automatic
-restore.</p>
+<p>For live queries, install <a
+href="https://CRAN.R-project.org/package=DSIR">DSIR 1.0.0 from CRAN</a>.
+This template uses the legacy WHO GHO OData API explicitly. It needs an
+internet connection.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;DSIR&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;DSIR&quot;</span>)</span></code></pre></div>
 <p>Choose an ISO3 code supported by <code>DSIR::who_countries</code> and
 change <code>data_mode</code> to <code>"live"</code>. Service
 availability and observation coverage vary. A live render never changes
@@ -79,12 +86,12 @@ log and the retrieval times in <strong>Sources &amp; data</strong>.</p>
 <p>For separate output names, run these commands in the RStudio Terminal
 from the project root. The optional year pair defaults to 2015 and 2025.
 The same country, mode and dates reuse the same output name.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="ex">Rscript</span> render.R PHL offline</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="ex">Rscript</span> render.R LAO offline 2019 2024</span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="ex">Rscript</span> render.R VNM live</span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="ex">Rscript</span> render.R PRK offline</span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="ex">Rscript</span> save-snapshot.R THA 2015 2025</span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="ex">Rscript</span> render.R THA offline</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">Rscript</span> render.R PHL offline</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="ex">Rscript</span> render.R LAO offline 2019 2024</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="ex">Rscript</span> render.R VNM live</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="ex">Rscript</span> render.R PRK offline</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="ex">Rscript</span> save-snapshot.R THA 2015 2025</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="ex">Rscript</span> render.R THA offline</span></code></pre></div>
 <p>The snapshot command performs live queries and writes a new CSV and
 SHA-256 file under <code>data/local/</code>. It refuses to overwrite
 either file. Keep these pairs together without converting line endings.
@@ -95,6 +102,22 @@ The RStudio Render button uses the same default output name in either
 mode. All local snapshots and outputs are excluded from the public
 build. Check provider terms before sharing results from the live
 service.</p>
+<h2 id="reproduce-an-earlier-environment">Reproduce an earlier
+environment</h2>
+<p>Existing installations of DSIR 0.15.0 remain supported. With that
+version, the template attaches the package during live queries for the
+country lookup. New installations should use the CRAN instructions
+above.</p>
+<p>To reproduce the data client in a separate R library, install the
+pinned version.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;remotes&quot;</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;shanlong-who/DSIR@a7bdb937f6e7b80ba86698ac26d0cf35d4de2c39&quot;</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>                        <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span></code></pre></div>
+<p>Alternatively, to restore the full recorded environment in a fresh
+copy of the project, install <code>renv</code>, run
+<code>renv::activate()</code> and then <code>renv::restore()</code> from
+the project root. This uses the network. There is no automatic
+restore.</p>
 <h2 id="reading-the-report">Reading the report</h2>
 <ul>
 <li>Latest available uses each indicator’s last numeric year. Common
@@ -143,11 +166,20 @@ service. Retain the CSV pair for reproducible offline work.</li>
 </ul>
 <h2 id="rebuild-the-example-site">Rebuild the example site</h2>
 <p>In a separate build copy, install the reporting packages above and
-the R package <code>zip</code>. Run
+the R packages <code>jsonlite</code> and <code>zip</code>. Run
 <code>Rscript website/build.R &lt;new-output-directory&gt;</code> from
-the project root. Use an empty destination outside this project. The
-build uses only the four snapshots. The resulting directory includes the
+the project root. Choose a new directory outside this project. The build
+uses only the four snapshots. The resulting directory includes the
 English, Chinese and French landing pages, four English reports, the
-source template, example reports and SHA-256 checksums. No account or
+source template, example reports, SHA-256 checksums and a sitemap. With
+<code>xml2</code> installed, run
+<code>Rscript tests/check-site.R &lt;output-directory&gt;</code> to
+verify the generated pages and downloads offline. No account or
 publishing credentials are used.</p>
-</article></html>
+<p>The site uses reviewed sharing images of the Philippines example. To
+preview replacement images, install <code>processx</code> and run
+<code>Rscript website/share.R &lt;chromium-executable&gt; &lt;new-external-directory&gt;</code>.
+Review the layout, source notices and rights before replacing any image
+and its SHA-256 in <code>tests/verify-public.R</code>. No browser is
+needed for a normal build.</p>
+</article></body></html>
