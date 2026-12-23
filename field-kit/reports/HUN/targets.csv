@@ -1,0 +1,3 @@
+"iso3","mode","rate_unit","sdg","indicator","observed_years","first_year","latest_year","latest_rate","target_2030","difference_from_target","current_position","annual_reduction_pct","endpoint_reduction_pct","opposite_directions","required_reduction_pct","scenario_2030","scenario_position"
+"HUN","offline","per 1000 live births","3.2.1","Under-five mortality",10,2015,2024,3.70685668282217,25,-21.2931433171778,"At or below",3.15144973802415,3.3859192721589,FALSE,0,3.05889479098099,"At or below"
+"HUN","offline","per 1000 live births","3.2.2","Neonatal mortality",10,2015,2024,2.05872929315849,12,-9.94127070684151,"At or below",2.61467270856419,2.94290023081545,FALSE,0,1.75614516785185,"At or below"

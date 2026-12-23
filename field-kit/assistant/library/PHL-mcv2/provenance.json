@@ -1,0 +1,99 @@
+{
+  "request": "DSIR1 offline PHL mcv2 2015 2025",
+  "indicator": "Second measles dose coverage",
+  "country": "Philippines",
+  "iso3": "PHL",
+  "unit": "percent",
+  "stratum": "National estimate at the locally recommended age",
+  "source": {
+    "mode": "offline",
+    "backend": "bundled CSV",
+    "source": "UNICEF Data Warehouse, WHO/UNICEF estimates of national immunization coverage (WUENIC), 2025 revision",
+    "source_id": "IM_MCV2",
+    "retrieved_at": "2026-12-19T06:56:04Z",
+    "source_url": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,IMMUNISATION,1.0/PHL+LAO+VNM+PRK.IM_MCV2+IM_DTP3.?format=csv&startPeriod=2015&endPeriod=2025",
+    "original_sha256": "48458ce6a8033e689aaf6c81a7317fbde59fff3077e191e7df398817330d581a",
+    "file_sha256": "6aa3087721d4d3a2a12591b809539c6142fc202e8de3d1cf049c4b41712044a1",
+    "terms": "https://data.unicef.org/data-for-action/unicef-indicators-on-the-state-of-children-and-women-now-100-percent-open-data-compliant/",
+    "licence": "CC BY 3.0 IGO",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "changes": "National selection, 2015-2025 grid, missing years marked NA, column names standardized. No imputation.",
+    "selection_status": "verified file",
+    "input_rows": 55,
+    "selected_rows": 11
+  },
+  "coverage": {
+    "status": "complete coverage",
+    "years_with_values": 11,
+    "years_requested": 11,
+    "missing_years": [],
+    "endpoint_change": 10,
+    "change_unit": "percentage points",
+    "endpoint_annual_reduction_percent": null,
+    "age_group_changed": false
+  },
+  "notes": [],
+  "year_notes": [
+    {
+      "year": 2015,
+      "note": null,
+      "status": "E"
+    },
+    {
+      "year": 2016,
+      "note": null,
+      "status": "E"
+    },
+    {
+      "year": 2017,
+      "note": null,
+      "status": "E"
+    },
+    {
+      "year": 2018,
+      "note": null,
+      "status": "E"
+    },
+    {
+      "year": 2019,
+      "note": null,
+      "status": "E"
+    },
+    {
+      "year": 2020,
+      "note": null,
+      "status": "E"
+    },
+    {
+      "year": 2021,
+      "note": null,
+      "status": "E"
+    },
+    {
+      "year": 2022,
+      "note": null,
+      "status": "E"
+    },
+    {
+      "year": 2023,
+      "note": null,
+      "status": "E"
+    },
+    {
+      "year": 2024,
+      "note": null,
+      "status": "E"
+    },
+    {
+      "year": 2025,
+      "note": null,
+      "status": "E"
+    }
+  ],
+  "versions": {
+    "R": "4.6.2",
+    "DSIR": "1.0.0"
+  },
+  "csv_sha256": "3f92c1d5576319c0d4955e40f7f8aa89ed3bb8d1080d9493dca2c00ef2d7b4c0",
+  "script_sha256": "bdb99f13cf887e3bc65041f33390ed145e3feb976c85ee35cf16acd8c23d5a83"
+}

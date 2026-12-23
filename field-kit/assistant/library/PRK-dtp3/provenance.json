@@ -1,0 +1,99 @@
+{
+  "request": "DSIR1 offline PRK dtp3 2015 2025",
+  "indicator": "Third DTP dose coverage",
+  "country": "DPR Korea",
+  "iso3": "PRK",
+  "unit": "percent",
+  "stratum": "National estimate among one-year-olds",
+  "source": {
+    "mode": "offline",
+    "backend": "bundled CSV",
+    "source": "UNICEF Data Warehouse, WHO/UNICEF estimates of national immunization coverage (WUENIC), 2025 revision",
+    "source_id": "IM_DTP3",
+    "retrieved_at": "2026-12-19T06:56:04Z",
+    "source_url": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,IMMUNISATION,1.0/PHL+LAO+VNM+PRK.IM_MCV2+IM_DTP3.?format=csv&startPeriod=2015&endPeriod=2025",
+    "original_sha256": "48458ce6a8033e689aaf6c81a7317fbde59fff3077e191e7df398817330d581a",
+    "file_sha256": "ef736a0b1d102d8829f3cba80e34ade0ad6ce08e93f6652f432195890102140c",
+    "terms": "https://data.unicef.org/data-for-action/unicef-indicators-on-the-state-of-children-and-women-now-100-percent-open-data-compliant/",
+    "licence": "CC BY 3.0 IGO",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "changes": "National selection, 2015-2025 grid, missing years marked NA, column names standardized. No imputation.",
+    "selection_status": "verified file",
+    "input_rows": 55,
+    "selected_rows": 11
+  },
+  "coverage": {
+    "status": "complete coverage",
+    "years_with_values": 11,
+    "years_requested": 11,
+    "missing_years": [],
+    "endpoint_change": 3,
+    "change_unit": "percentage points",
+    "endpoint_annual_reduction_percent": null,
+    "age_group_changed": false
+  },
+  "notes": [],
+  "year_notes": [
+    {
+      "year": 2015,
+      "note": "",
+      "status": "E"
+    },
+    {
+      "year": 2016,
+      "note": "",
+      "status": "E"
+    },
+    {
+      "year": 2017,
+      "note": "",
+      "status": "E"
+    },
+    {
+      "year": 2018,
+      "note": "",
+      "status": "E"
+    },
+    {
+      "year": 2019,
+      "note": "",
+      "status": "E"
+    },
+    {
+      "year": 2020,
+      "note": "",
+      "status": "E"
+    },
+    {
+      "year": 2021,
+      "note": "",
+      "status": "E"
+    },
+    {
+      "year": 2022,
+      "note": "",
+      "status": "E"
+    },
+    {
+      "year": 2023,
+      "note": "",
+      "status": "E"
+    },
+    {
+      "year": 2024,
+      "note": "",
+      "status": "E"
+    },
+    {
+      "year": 2025,
+      "note": "",
+      "status": "E"
+    }
+  ],
+  "versions": {
+    "R": "4.6.2",
+    "DSIR": "1.0.0"
+  },
+  "csv_sha256": "6549b8a9876704ae250eadc65fd643f227745590cda1bfee38197778d6de6038",
+  "script_sha256": "f3a30642e9f121b6b518152e8e9399a79ac30d6c5886175a2f956f9631e96465"
+}

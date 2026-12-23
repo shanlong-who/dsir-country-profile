@@ -1,0 +1,12 @@
+"iso3","source","source_id","measure","year","estimate","lower","upper","unit","stratum","available"
+"PHL","offline","CME_MRY0T4","u5mr",2015,27.8578776138135,24.774986748242,31.3974265460314,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",TRUE
+"PHL","offline","CME_MRY0T4","u5mr",2016,27.8014164082716,24.5100958339598,31.6610775491967,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",TRUE
+"PHL","offline","CME_MRY0T4","u5mr",2017,27.8259170505665,24.2065912669104,32.0953046393566,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",TRUE
+"PHL","offline","CME_MRY0T4","u5mr",2018,27.9481718557534,23.8869488662517,32.8187364071013,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",TRUE
+"PHL","offline","CME_MRY0T4","u5mr",2019,28.0402580626031,23.4940023944559,33.7347454827164,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",TRUE
+"PHL","offline","CME_MRY0T4","u5mr",2020,28.0463306660391,22.9051413780488,34.6633611332857,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",TRUE
+"PHL","offline","CME_MRY0T4","u5mr",2021,27.8503428219552,22.2264502736028,35.4316814975507,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",TRUE
+"PHL","offline","CME_MRY0T4","u5mr",2022,27.4593520330919,21.3664433544868,36.022592370861,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",TRUE
+"PHL","offline","CME_MRY0T4","u5mr",2023,26.9815487478835,20.4294260779766,36.4078892316242,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",TRUE
+"PHL","offline","CME_MRY0T4","u5mr",2024,26.4555976778758,19.4044049190599,36.4940533331781,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",TRUE
+"PHL","offline","CME_MRY0T4","u5mr",2025,NA,NA,NA,"per 1,000 live births","Both sexes, under age five, national estimate across wealth groups",FALSE

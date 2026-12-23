@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Country report directory · DSIR Field Kit</title>
+    <style>:root{--ink:#102f3f;--teal:#006c69;--quiet:#45616d;--mist:#eaf5f2;--rule:#c9dddf;--gold:#974a05}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere;background:#fff;color:var(--ink);font:17px/1.55 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-decoration-thickness:.07em;text-underline-offset:.2em}a:hover{color:#974a05}
+a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #d38217;outline-offset:4px}
+main,.mast,.base,.suite{margin-inline:auto;width:min(1080px,92%)}
+.mast,.base,.suite{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;justify-content:space-between}
+.mast{padding:19px 0;border-bottom:1px solid var(--rule)}.mast strong{font-size:21px;letter-spacing:.01em}.mast b{color:var(--teal)}
+.suite{margin-top:12px;margin-bottom:12px;font-size:15px;justify-content:flex-start;gap:8px 22px}
+.suite a{color:#006c69;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.suite .active{font-weight:700}
+.kicker,.stamp,.hint,small,figcaption,.base{color:var(--quiet);font-size:14px}
+.kicker{text-transform:uppercase;color:var(--teal);letter-spacing:.13em;font-weight:700;font-size:13px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.16;text-wrap:balance}
+h1{font:normal clamp(36px,5.3vw,64px)/1.08 Georgia,serif;max-width:24ch;margin:15px 0 16px;letter-spacing:-.025em}
+h2{font:normal clamp(27px,3.4vw,38px)/1.15 Georgia,serif;margin:.3em 0 .55em;letter-spacing:-.016em}
+h3{font-size:21px;margin-bottom:9px}p{max-width:78ch;margin:.62em 0 0}
+.lead{padding:32px 0 30px;border-bottom:1px solid var(--rule)}.lead p{font-size:20px;max-width:69ch}
+.lead .stamp{margin-top:16px}
+.band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 42px}
+.band>div{min-width:0}.band>div+div{border-left:1px solid var(--rule);padding-left:32px}
+section{padding:30px 0;border-bottom:1px solid var(--rule)}section:last-child{border-bottom:0}
+.big{font:normal 44px/1.2 Georgia,serif;letter-spacing:-.025em;color:var(--teal)}
+.big small{font:normal 17px "Segoe UI",Arial,sans-serif;letter-spacing:0}
+figure{margin:16px 0}svg{width:100%;height:auto;display:block}
+svg text{fill:#345464;font:13px "Segoe UI",Arial,sans-serif}
+.note{padding:14px 20px;border-left:4px solid var(--teal);background:var(--mist);margin:20px 0 0;max-width:none}
+.note p:first-child{margin-top:0}.alert{background:#fff5e6;border-color:var(--gold)}
+.tbl{overflow-x:auto;margin-top:18px}table{width:100%;border-collapse:collapse;text-align:right;font-size:16px}
+td,th{padding:10px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+thead th{color:var(--quiet);font-size:14px}td:first-child,th:first-child{text-align:left;padding-left:2px}
+tbody tr:hover{background:var(--mist)}details{margin-top:16px}summary{color:var(--teal);font-weight:600;cursor:pointer}
+code{font:95% Consolas,monospace;overflow-wrap:anywhere}.base{border-top:1px solid var(--rule);padding:24px 0 42px}
+.links{display:flex;gap:15px;flex-wrap:wrap}.links a{padding:11px 19px;background:var(--teal);color:white;border-radius:4px}
+.index-item{display:grid;grid-template-columns:4rem 1fr 2rem;align-items:start;padding:26px 0;border-bottom:1px solid var(--rule)}
+.index-item h2{margin:0}.index-item p{color:var(--quiet);margin:.25em 0}.index-item>span{font:26px Georgia,serif;color:var(--teal)}
+@media(max-width:740px){.band{display:block}.band>div+div{border-left:0;padding:24px 0 0;margin-top:24px;border-top:1px solid var(--rule)}
+body{font-size:16px}.suite{gap:6px 12px}.lead{padding:22px 0}.lead p{font-size:17px}.index-item{grid-template-columns:2.35rem 1fr 1.5rem}
+th,td{padding:8px 9px;font-size:14px}.base{gap:10px}.mast{gap:4px}.mast strong{font-size:18px}}
+@media print{@page{margin:15mm;size:A4}body{font-size:10.5pt}.suite,.base a,.links{display:none}
+main,.mast,.base{width:100%}.lead,section{padding:13px 0}.lead p{font-size:12pt}
+h1{font-size:30pt}h2{font-size:20pt}h3{font-size:14pt}.big{font-size:25pt}
+.band{display:grid;gap:18px}.band>div+div{padding:0 0 0 10px;margin:0;border-left:1px solid var(--rule);border-top:0}
+.tbl{overflow:visible}table,th,td,thead th{font-size:9pt}th,td{padding:5px 4px}
+.hint,.stamp,.kicker,.base,figcaption{font-size:9pt}figure,.band,.note,.tbl,tr{break-inside:avoid}h1,h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+html{scroll-padding-top:8px}.atlas{max-width:1024px}.directory h1{max-width:22ch}.country{display:none}
+.country:target{display:block}.country:target~.directory{display:none}
+.mast,.base{max-width:1024px}.mast a{font-weight:600}
+.intro{padding:35px 0 22px}.intro p{font-size:19px;max-width:70ch}
+.letter{display:flex;flex-wrap:wrap;gap:5px;position:sticky;top:0;background:#fff;padding:13px 0 15px;border-bottom:1px solid var(--rule);z-index:2}
+.letter a,.spot a{color:var(--teal);display:inline-block;background:var(--mist);padding:4px 10px;font-weight:650;text-decoration:none;border-radius:3px}
+.letter a:hover,.spot a:hover{color:white;background:var(--teal)}
+.spot{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.spot a{padding:7px 14px}
+.letters{display:grid;grid-template-columns:55px 1fr;border-bottom:1px solid var(--rule);padding:18px 0;scroll-margin-top:90px}
+.letters h2{margin:3px 0;color:var(--teal)}
+.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 14px}
+.names a{display:flex;align-items:baseline;gap:.75em;color:var(--ink);padding:9px 5px;line-height:1.3;text-decoration:none}
+.names code{color:var(--teal);font-size:14px;font-weight:700}.names a:hover{background:var(--mist)}
+.topline,.pageline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topline{padding:10px 0 8px;font-size:15px}.pageline{padding:25px 0;border-bottom:2px solid var(--teal)}
+.pageline h1{margin:.14em 0 .1em;max-width:26ch}.pageline .count{font:normal 27px Georgia,serif;color:var(--teal)}
+.country .badge{font-weight:650;color:var(--teal)}.country section{padding:21px 0 23px}
+.country h2{font-size:30px;margin:0 0 12px}.country table{font-size:16px}.country .tbl{margin-top:9px}
+.list{display:grid;grid-template-columns:minmax(160px,1fr) 86px 126px minmax(114px,150px) minmax(122px,160px);align-items:center;gap:8px;border-bottom:1px solid var(--rule);padding:10px 2px}
+.legend{font-size:13px;color:var(--quiet);font-weight:600}.list span:not(:first-child){text-align:right}
+.list span small{display:block;font-size:14px;line-height:1.35}.list strong{font:normal 26px Georgia,serif;color:var(--teal)}
+.list svg{display:block;margin-left:auto;max-width:129px}.age{font-size:13px;color:var(--gold);font-weight:600}
+.sources{margin-top:22px;padding:20px 0 30px;border-top:1px solid var(--rule)}
+.sources p,.sources li{font-size:14px;color:var(--quiet);max-width:none}.sources summary{margin-bottom:8px}
+#directory{scroll-margin-top:65px}.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:25px}
+.country summary{padding:7px 0}
+textarea{font:14px/1.45 Consolas,monospace;display:block;resize:vertical;width:100%;padding:14px;border:1px solid var(--teal);background:#fcfefd;color:var(--ink);margin-top:12px}
+textarea:focus-visible{outline:3px solid #d38217;outline-offset:3px}
+.ask{padding:10px 18px;background:var(--mist)}.ask p{max-width:none}
+
+@media(max-width:840px){.names{grid-template-columns:repeat(2,minmax(0,1fr))}.list{grid-template-columns:minmax(150px,1fr) 56px 84px 117px 120px}}
+@media(max-width:680px){.list{grid-template-columns:1fr 105px;gap:2px 8px}.list .identity{grid-row:1/3}
+.list .when{grid-row:1;grid-column:2;font-size:14px}.list .point{grid-column:2;grid-row:2}
+.list .bounds{grid-column:1;grid-row:3;text-align:left!important;font-size:13px;color:var(--quiet)}
+.list .bounds:before{content:"Bounds · "}.list .spark{grid-row:3;grid-column:2}.legend{display:none}
+.names{grid-template-columns:1fr}.letters{grid-template-columns:35px 1fr;scroll-margin-top:145px}
+.letter{gap:4px}.letter a{padding:3px 8px}.pageline{gap:8px;padding:15px 0}
+.country h2{font-size:26px}.topline{gap:6px}.country .stamp{font-size:13px}
+.pageline .count{font-size:19px}.intro p{font-size:17px}.country table{font-size:14px}}
+@media print{.country:target{display:block}.directory{display:none!important}.topline,.next,.letter,.spot,.base,.mast a,.more,details{display:none}
+.mast{padding:0 0 6px}.country .pageline{padding:9px 0}.country section{padding:11px 0}.country h2{font-size:18pt}
+.list{padding:4px 0;grid-template-columns:1fr 48px 80px 94px 104px}.list span small{font-size:9pt}.list strong{font-size:15pt}
+.list svg{max-width:95px}.sources{margin-top:8px;padding:4px 0}.sources p{font-size:9pt;line-height:1.3}
+.country table{font-size:9pt}.note{font-size:9pt;margin:9px 0 0;padding:7px}
+.country:not(:target){display:none}.country:target~.directory{display:none}body:not(:has(.country:target)) .directory{display:block!important}
+body:not(:has(.country:target)) .names{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+  <meta property="og:title" content="Country report directory · DSIR Field Kit"/><link rel="canonical" href="https://shanlong-who.github.io/dsir-country-profile/field-kit/reports/"/><meta name="description" content="Browse 194 sets of health, SDG 3.2 and mortality reports. Each includes annual observations and a source record."/><meta property="og:type" content="website"/><meta property="og:url" content="https://shanlong-who.github.io/dsir-country-profile/field-kit/reports/"/><meta property="og:description" content="Browse 194 sets of health, SDG 3.2 and mortality reports. Each includes annual observations and a source record."/></head>
+  <body>
+    <header class="mast">
+<a href="../index.html">DSIR Field Kit</a>
+      <strong>
+        <b>DSIR</b>
+         / Country health
+      </strong>
+      <a href="#directory">Browse 194 countries</a>
+    </header>
+    <main class="atlas">
+      <div class="directory" id="directory">
+        <div class="intro">
+          <div class="kicker">DSIR    /    2015–2025</div>
+          <h1>Country health indicators</h1>
+          <p>
+            Choose a country to explore five health indicators and two child survival targets. This edition includes 
+            9,877
+             estimates across 
+            194
+             countries.
+          </p>
+          <p>
+            Use your browser’s Find command to search by country or three-letter code. 
+            Keep the country folders next to this page.
+          </p>
+          <div class="spot">
+            <a href="PHL/index.html">Philippines</a>
+            <a href="LAO/index.html">Lao PDR</a>
+            <a href="VNM/index.html">Viet Nam</a>
+            <a href="PRK/index.html">DPR Korea</a>
+          </div>
+        </div>
+        <nav class="letter" aria-label="Country initials">
+          <a href="#letter-A">A</a>
+          <a href="#letter-B">B</a>
+          <a href="#letter-C">C</a>
+          <a href="#letter-D">D</a>
+          <a href="#letter-E">E</a>
+          <a href="#letter-F">F</a>
+          <a href="#letter-G">G</a>
+          <a href="#letter-H">H</a>
+          <a href="#letter-I">I</a>
+          <a href="#letter-J">J</a>
+          <a href="#letter-K">K</a>
+          <a href="#letter-L">L</a>
+          <a href="#letter-M">M</a>
+          <a href="#letter-N">N</a>
+          <a href="#letter-O">O</a>
+          <a href="#letter-P">P</a>
+          <a href="#letter-Q">Q</a>
+          <a href="#letter-R">R</a>
+          <a href="#letter-S">S</a>
+          <a href="#letter-T">T</a>
+          <a href="#letter-U">U</a>
+          <a href="#letter-V">V</a>
+          <a href="#letter-Y">Y</a>
+          <a href="#letter-Z">Z</a>
+        </nav>
+        <div class="letters" id="letter-A">
+          <h2>A</h2>
+          <div class="names">
+            <a href="AFG/index.html">
+              <code>AFG</code>
+              <span>Afghanistan</span>
+            </a>
+            <a href="ALB/index.html">
+              <code>ALB</code>
+              <span>Albania</span>
+            </a>
+            <a href="DZA/index.html">
+              <code>DZA</code>
+              <span>Algeria</span>
+            </a>
+            <a href="AND/index.html">
+              <code>AND</code>
+              <span>Andorra</span>
+            </a>
+            <a href="AGO/index.html">
+              <code>AGO</code>
+              <span>Angola</span>
+            </a>
+            <a href="ATG/index.html">
+              <code>ATG</code>
+              <span>Antigua and Barbuda</span>
+            </a>
+            <a href="ARG/index.html">
+              <code>ARG</code>
+              <span>Argentina</span>
+            </a>
+            <a href="ARM/index.html">
+              <code>ARM</code>
+              <span>Armenia</span>
+            </a>
+            <a href="AUS/index.html">
+              <code>AUS</code>
+              <span>Australia</span>
+            </a>
+            <a href="AUT/index.html">
+              <code>AUT</code>
+              <span>Austria</span>
+            </a>
+            <a href="AZE/index.html">
+              <code>AZE</code>
+              <span>Azerbaijan</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-B">
+          <h2>B</h2>
+          <div class="names">
+            <a href="BHS/index.html">
+              <code>BHS</code>
+              <span>Bahamas</span>
+            </a>
+            <a href="BHR/index.html">
+              <code>BHR</code>
+              <span>Bahrain</span>
+            </a>
+            <a href="BGD/index.html">
+              <code>BGD</code>
+              <span>Bangladesh</span>
+            </a>
+            <a href="BRB/index.html">
+              <code>BRB</code>
+              <span>Barbados</span>
+            </a>
+            <a href="BLR/index.html">
+              <code>BLR</code>
+              <span>Belarus</span>
+            </a>
+            <a href="BEL/index.html">
+              <code>BEL</code>
+              <span>Belgium</span>
+            </a>
+            <a href="BLZ/index.html">
+              <code>BLZ</code>
+              <span>Belize</span>
+            </a>
+            <a href="BEN/index.html">
+              <code>BEN</code>
+              <span>Benin</span>
+            </a>
+            <a href="BTN/index.html">
+              <code>BTN</code>
+              <span>Bhutan</span>
+            </a>
+            <a href="BOL/index.html">
+              <code>BOL</code>
+              <span>Bolivia</span>
+            </a>
+            <a href="BIH/index.html">
+              <code>BIH</code>
+              <span>Bosnia and Herzegovina</span>
+            </a>
+            <a href="BWA/index.html">
+              <code>BWA</code>
+              <span>Botswana</span>
+            </a>
+            <a href="BRA/index.html">
+              <code>BRA</code>
+              <span>Brazil</span>
+            </a>
+            <a href="BRN/index.html">
+              <code>BRN</code>
+              <span>Brunei Darussalam</span>
+            </a>
+            <a href="BGR/index.html">
+              <code>BGR</code>
+              <span>Bulgaria</span>
+            </a>
+            <a href="BFA/index.html">
+              <code>BFA</code>
+              <span>Burkina Faso</span>
+            </a>
+            <a href="BDI/index.html">
+              <code>BDI</code>
+              <span>Burundi</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-C">
+          <h2>C</h2>
+          <div class="names">
+            <a href="CPV/index.html">
+              <code>CPV</code>
+              <span>Cabo Verde</span>
+            </a>
+            <a href="KHM/index.html">
+              <code>KHM</code>
+              <span>Cambodia</span>
+            </a>
+            <a href="CMR/index.html">
+              <code>CMR</code>
+              <span>Cameroon</span>
+            </a>
+            <a href="CAN/index.html">
+              <code>CAN</code>
+              <span>Canada</span>
+            </a>
+            <a href="CAF/index.html">
+              <code>CAF</code>
+              <span>Central African Republic</span>
+            </a>
+            <a href="TCD/index.html">
+              <code>TCD</code>
+              <span>Chad</span>
+            </a>
+            <a href="CHL/index.html">
+              <code>CHL</code>
+              <span>Chile</span>
+            </a>
+            <a href="CHN/index.html">
+              <code>CHN</code>
+              <span>China</span>
+            </a>
+            <a href="COL/index.html">
+              <code>COL</code>
+              <span>Colombia</span>
+            </a>
+            <a href="COM/index.html">
+              <code>COM</code>
+              <span>Comoros</span>
+            </a>
+            <a href="COG/index.html">
+              <code>COG</code>
+              <span>Congo</span>
+            </a>
+            <a href="COK/index.html">
+              <code>COK</code>
+              <span>Cook Islands</span>
+            </a>
+            <a href="CRI/index.html">
+              <code>CRI</code>
+              <span>Costa Rica</span>
+            </a>
+            <a href="HRV/index.html">
+              <code>HRV</code>
+              <span>Croatia</span>
+            </a>
+            <a href="CUB/index.html">
+              <code>CUB</code>
+              <span>Cuba</span>
+            </a>
+            <a href="CYP/index.html">
+              <code>CYP</code>
+              <span>Cyprus</span>
+            </a>
+            <a href="CZE/index.html">
+              <code>CZE</code>
+              <span>Czechia</span>
+            </a>
+            <a href="CIV/index.html">
+              <code>CIV</code>
+              <span>Côte d'Ivoire</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-D">
+          <h2>D</h2>
+          <div class="names">
+            <a href="PRK/index.html">
+              <code>PRK</code>
+              <span>DPR Korea</span>
+            </a>
+            <a href="COD/index.html">
+              <code>COD</code>
+              <span>DR Congo</span>
+            </a>
+            <a href="DNK/index.html">
+              <code>DNK</code>
+              <span>Denmark</span>
+            </a>
+            <a href="DJI/index.html">
+              <code>DJI</code>
+              <span>Djibouti</span>
+            </a>
+            <a href="DMA/index.html">
+              <code>DMA</code>
+              <span>Dominica</span>
+            </a>
+            <a href="DOM/index.html">
+              <code>DOM</code>
+              <span>Dominican Republic</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-E">
+          <h2>E</h2>
+          <div class="names">
+            <a href="ECU/index.html">
+              <code>ECU</code>
+              <span>Ecuador</span>
+            </a>
+            <a href="EGY/index.html">
+              <code>EGY</code>
+              <span>Egypt</span>
+            </a>
+            <a href="SLV/index.html">
+              <code>SLV</code>
+              <span>El Salvador</span>
+            </a>
+            <a href="GNQ/index.html">
+              <code>GNQ</code>
+              <span>Equatorial Guinea</span>
+            </a>
+            <a href="ERI/index.html">
+              <code>ERI</code>
+              <span>Eritrea</span>
+            </a>
+            <a href="EST/index.html">
+              <code>EST</code>
+              <span>Estonia</span>
+            </a>
+            <a href="SWZ/index.html">
+              <code>SWZ</code>
+              <span>Eswatini</span>
+            </a>
+            <a href="ETH/index.html">
+              <code>ETH</code>
+              <span>Ethiopia</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-F">
+          <h2>F</h2>
+          <div class="names">
+            <a href="FJI/index.html">
+              <code>FJI</code>
+              <span>Fiji</span>
+            </a>
+            <a href="FIN/index.html">
+              <code>FIN</code>
+              <span>Finland</span>
+            </a>
+            <a href="FRA/index.html">
+              <code>FRA</code>
+              <span>France</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-G">
+          <h2>G</h2>
+          <div class="names">
+            <a href="GAB/index.html">
+              <code>GAB</code>
+              <span>Gabon</span>
+            </a>
+            <a href="GMB/index.html">
+              <code>GMB</code>
+              <span>Gambia</span>
+            </a>
+            <a href="GEO/index.html">
+              <code>GEO</code>
+              <span>Georgia</span>
+            </a>
+            <a href="DEU/index.html">
+              <code>DEU</code>
+              <span>Germany</span>
+            </a>
+            <a href="GHA/index.html">
+              <code>GHA</code>
+              <span>Ghana</span>
+            </a>
+            <a href="GRC/index.html">
+              <code>GRC</code>
+              <span>Greece</span>
+            </a>
+            <a href="GRD/index.html">
+              <code>GRD</code>
+              <span>Grenada</span>
+            </a>
+            <a href="GTM/index.html">
+              <code>GTM</code>
+              <span>Guatemala</span>
+            </a>
+            <a href="GIN/index.html">
+              <code>GIN</code>
+              <span>Guinea</span>
+            </a>
+            <a href="GNB/index.html">
+              <code>GNB</code>
+              <span>Guinea-Bissau</span>
+            </a>
+            <a href="GUY/index.html">
+              <code>GUY</code>
+              <span>Guyana</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-H">
+          <h2>H</h2>
+          <div class="names">
+            <a href="HTI/index.html">
+              <code>HTI</code>
+              <span>Haiti</span>
+            </a>
+            <a href="HND/index.html">
+              <code>HND</code>
+              <span>Honduras</span>
+            </a>
+            <a href="HUN/index.html">
+              <code>HUN</code>
+              <span>Hungary</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-I">
+          <h2>I</h2>
+          <div class="names">
+            <a href="ISL/index.html">
+              <code>ISL</code>
+              <span>Iceland</span>
+            </a>
+            <a href="IND/index.html">
+              <code>IND</code>
+              <span>India</span>
+            </a>
+            <a href="IDN/index.html">
+              <code>IDN</code>
+              <span>Indonesia</span>
+            </a>
+            <a href="IRN/index.html">
+              <code>IRN</code>
+              <span>Iran</span>
+            </a>
+            <a href="IRQ/index.html">
+              <code>IRQ</code>
+              <span>Iraq</span>
+            </a>
+            <a href="IRL/index.html">
+              <code>IRL</code>
+              <span>Ireland</span>
+            </a>
+            <a href="ISR/index.html">
+              <code>ISR</code>
+              <span>Israel</span>
+            </a>
+            <a href="ITA/index.html">
+              <code>ITA</code>
+              <span>Italy</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-J">
+          <h2>J</h2>
+          <div class="names">
+            <a href="JAM/index.html">
+              <code>JAM</code>
+              <span>Jamaica</span>
+            </a>
+            <a href="JPN/index.html">
+              <code>JPN</code>
+              <span>Japan</span>
+            </a>
+            <a href="JOR/index.html">
+              <code>JOR</code>
+              <span>Jordan</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-K">
+          <h2>K</h2>
+          <div class="names">
+            <a href="KAZ/index.html">
+              <code>KAZ</code>
+              <span>Kazakhstan</span>
+            </a>
+            <a href="KEN/index.html">
+              <code>KEN</code>
+              <span>Kenya</span>
+            </a>
+            <a href="KIR/index.html">
+              <code>KIR</code>
+              <span>Kiribati</span>
+            </a>
+            <a href="KWT/index.html">
+              <code>KWT</code>
+              <span>Kuwait</span>
+            </a>
+            <a href="KGZ/index.html">
+              <code>KGZ</code>
+              <span>Kyrgyzstan</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-L">
+          <h2>L</h2>
+          <div class="names">
+            <a href="LAO/index.html">
+              <code>LAO</code>
+              <span>Lao PDR</span>
+            </a>
+            <a href="LVA/index.html">
+              <code>LVA</code>
+              <span>Latvia</span>
+            </a>
+            <a href="LBN/index.html">
+              <code>LBN</code>
+              <span>Lebanon</span>
+            </a>
+            <a href="LSO/index.html">
+              <code>LSO</code>
+              <span>Lesotho</span>
+            </a>
+            <a href="LBR/index.html">
+              <code>LBR</code>
+              <span>Liberia</span>
+            </a>
+            <a href="LBY/index.html">
+              <code>LBY</code>
+              <span>Libya</span>
+            </a>
+            <a href="LTU/index.html">
+              <code>LTU</code>
+              <span>Lithuania</span>
+            </a>
+            <a href="LUX/index.html">
+              <code>LUX</code>
+              <span>Luxembourg</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-M">
+          <h2>M</h2>
+          <div class="names">
+            <a href="MDG/index.html">
+              <code>MDG</code>
+              <span>Madagascar</span>
+            </a>
+            <a href="MWI/index.html">
+              <code>MWI</code>
+              <span>Malawi</span>
+            </a>
+            <a href="MYS/index.html">
+              <code>MYS</code>
+              <span>Malaysia</span>
+            </a>
+            <a href="MDV/index.html">
+              <code>MDV</code>
+              <span>Maldives</span>
+            </a>
+            <a href="MLI/index.html">
+              <code>MLI</code>
+              <span>Mali</span>
+            </a>
+            <a href="MLT/index.html">
+              <code>MLT</code>
+              <span>Malta</span>
+            </a>
+            <a href="MHL/index.html">
+              <code>MHL</code>
+              <span>Marshall Islands</span>
+            </a>
+            <a href="MRT/index.html">
+              <code>MRT</code>
+              <span>Mauritania</span>
+            </a>
+            <a href="MUS/index.html">
+              <code>MUS</code>
+              <span>Mauritius</span>
+            </a>
+            <a href="MEX/index.html">
+              <code>MEX</code>
+              <span>Mexico</span>
+            </a>
+            <a href="FSM/index.html">
+              <code>FSM</code>
+              <span>Micronesia</span>
+            </a>
+            <a href="MDA/index.html">
+              <code>MDA</code>
+              <span>Moldova</span>
+            </a>
+            <a href="MCO/index.html">
+              <code>MCO</code>
+              <span>Monaco</span>
+            </a>
+            <a href="MNG/index.html">
+              <code>MNG</code>
+              <span>Mongolia</span>
+            </a>
+            <a href="MNE/index.html">
+              <code>MNE</code>
+              <span>Montenegro</span>
+            </a>
+            <a href="MAR/index.html">
+              <code>MAR</code>
+              <span>Morocco</span>
+            </a>
+            <a href="MOZ/index.html">
+              <code>MOZ</code>
+              <span>Mozambique</span>
+            </a>
+            <a href="MMR/index.html">
+              <code>MMR</code>
+              <span>Myanmar</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-N">
+          <h2>N</h2>
+          <div class="names">
+            <a href="NAM/index.html">
+              <code>NAM</code>
+              <span>Namibia</span>
+            </a>
+            <a href="NRU/index.html">
+              <code>NRU</code>
+              <span>Nauru</span>
+            </a>
+            <a href="NPL/index.html">
+              <code>NPL</code>
+              <span>Nepal</span>
+            </a>
+            <a href="NLD/index.html">
+              <code>NLD</code>
+              <span>Netherlands</span>
+            </a>
+            <a href="NZL/index.html">
+              <code>NZL</code>
+              <span>New Zealand</span>
+            </a>
+            <a href="NIC/index.html">
+              <code>NIC</code>
+              <span>Nicaragua</span>
+            </a>
+            <a href="NER/index.html">
+              <code>NER</code>
+              <span>Niger</span>
+            </a>
+            <a href="NGA/index.html">
+              <code>NGA</code>
+              <span>Nigeria</span>
+            </a>
+            <a href="NIU/index.html">
+              <code>NIU</code>
+              <span>Niue</span>
+            </a>
+            <a href="MKD/index.html">
+              <code>MKD</code>
+              <span>North Macedonia</span>
+            </a>
+            <a href="NOR/index.html">
+              <code>NOR</code>
+              <span>Norway</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-O">
+          <h2>O</h2>
+          <div class="names">
+            <a href="OMN/index.html">
+              <code>OMN</code>
+              <span>Oman</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-P">
+          <h2>P</h2>
+          <div class="names">
+            <a href="PAK/index.html">
+              <code>PAK</code>
+              <span>Pakistan</span>
+            </a>
+            <a href="PLW/index.html">
+              <code>PLW</code>
+              <span>Palau</span>
+            </a>
+            <a href="PAN/index.html">
+              <code>PAN</code>
+              <span>Panama</span>
+            </a>
+            <a href="PNG/index.html">
+              <code>PNG</code>
+              <span>Papua New Guinea</span>
+            </a>
+            <a href="PRY/index.html">
+              <code>PRY</code>
+              <span>Paraguay</span>
+            </a>
+            <a href="PER/index.html">
+              <code>PER</code>
+              <span>Peru</span>
+            </a>
+            <a href="PHL/index.html">
+              <code>PHL</code>
+              <span>Philippines</span>
+            </a>
+            <a href="POL/index.html">
+              <code>POL</code>
+              <span>Poland</span>
+            </a>
+            <a href="PRT/index.html">
+              <code>PRT</code>
+              <span>Portugal</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-Q">
+          <h2>Q</h2>
+          <div class="names">
+            <a href="QAT/index.html">
+              <code>QAT</code>
+              <span>Qatar</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-R">
+          <h2>R</h2>
+          <div class="names">
+            <a href="KOR/index.html">
+              <code>KOR</code>
+              <span>Republic of Korea</span>
+            </a>
+            <a href="ROU/index.html">
+              <code>ROU</code>
+              <span>Romania</span>
+            </a>
+            <a href="RUS/index.html">
+              <code>RUS</code>
+              <span>Russian Federation</span>
+            </a>
+            <a href="RWA/index.html">
+              <code>RWA</code>
+              <span>Rwanda</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-S">
+          <h2>S</h2>
+          <div class="names">
+            <a href="KNA/index.html">
+              <code>KNA</code>
+              <span>Saint Kitts and Nevis</span>
+            </a>
+            <a href="LCA/index.html">
+              <code>LCA</code>
+              <span>Saint Lucia</span>
+            </a>
+            <a href="VCT/index.html">
+              <code>VCT</code>
+              <span>Saint Vincent and the Grenadines</span>
+            </a>
+            <a href="WSM/index.html">
+              <code>WSM</code>
+              <span>Samoa</span>
+            </a>
+            <a href="SMR/index.html">
+              <code>SMR</code>
+              <span>San Marino</span>
+            </a>
+            <a href="STP/index.html">
+              <code>STP</code>
+              <span>Sao Tome and Principe</span>
+            </a>
+            <a href="SAU/index.html">
+              <code>SAU</code>
+              <span>Saudi Arabia</span>
+            </a>
+            <a href="SEN/index.html">
+              <code>SEN</code>
+              <span>Senegal</span>
+            </a>
+            <a href="SRB/index.html">
+              <code>SRB</code>
+              <span>Serbia</span>
+            </a>
+            <a href="SYC/index.html">
+              <code>SYC</code>
+              <span>Seychelles</span>
+            </a>
+            <a href="SLE/index.html">
+              <code>SLE</code>
+              <span>Sierra Leone</span>
+            </a>
+            <a href="SGP/index.html">
+              <code>SGP</code>
+              <span>Singapore</span>
+            </a>
+            <a href="SVK/index.html">
+              <code>SVK</code>
+              <span>Slovakia</span>
+            </a>
+            <a href="SVN/index.html">
+              <code>SVN</code>
+              <span>Slovenia</span>
+            </a>
+            <a href="SLB/index.html">
+              <code>SLB</code>
+              <span>Solomon Islands</span>
+            </a>
+            <a href="SOM/index.html">
+              <code>SOM</code>
+              <span>Somalia</span>
+            </a>
+            <a href="ZAF/index.html">
+              <code>ZAF</code>
+              <span>South Africa</span>
+            </a>
+            <a href="SSD/index.html">
+              <code>SSD</code>
+              <span>South Sudan</span>
+            </a>
+            <a href="ESP/index.html">
+              <code>ESP</code>
+              <span>Spain</span>
+            </a>
+            <a href="LKA/index.html">
+              <code>LKA</code>
+              <span>Sri Lanka</span>
+            </a>
+            <a href="SDN/index.html">
+              <code>SDN</code>
+              <span>Sudan</span>
+            </a>
+            <a href="SUR/index.html">
+              <code>SUR</code>
+              <span>Suriname</span>
+            </a>
+            <a href="SWE/index.html">
+              <code>SWE</code>
+              <span>Sweden</span>
+            </a>
+            <a href="CHE/index.html">
+              <code>CHE</code>
+              <span>Switzerland</span>
+            </a>
+            <a href="SYR/index.html">
+              <code>SYR</code>
+              <span>Syria</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-T">
+          <h2>T</h2>
+          <div class="names">
+            <a href="TJK/index.html">
+              <code>TJK</code>
+              <span>Tajikistan</span>
+            </a>
+            <a href="TZA/index.html">
+              <code>TZA</code>
+              <span>Tanzania</span>
+            </a>
+            <a href="THA/index.html">
+              <code>THA</code>
+              <span>Thailand</span>
+            </a>
+            <a href="TLS/index.html">
+              <code>TLS</code>
+              <span>Timor-Leste</span>
+            </a>
+            <a href="TGO/index.html">
+              <code>TGO</code>
+              <span>Togo</span>
+            </a>
+            <a href="TON/index.html">
+              <code>TON</code>
+              <span>Tonga</span>
+            </a>
+            <a href="TTO/index.html">
+              <code>TTO</code>
+              <span>Trinidad and Tobago</span>
+            </a>
+            <a href="TUN/index.html">
+              <code>TUN</code>
+              <span>Tunisia</span>
+            </a>
+            <a href="TKM/index.html">
+              <code>TKM</code>
+              <span>Turkmenistan</span>
+            </a>
+            <a href="TUV/index.html">
+              <code>TUV</code>
+              <span>Tuvalu</span>
+            </a>
+            <a href="TUR/index.html">
+              <code>TUR</code>
+              <span>Türkiye</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-U">
+          <h2>U</h2>
+          <div class="names">
+            <a href="UGA/index.html">
+              <code>UGA</code>
+              <span>Uganda</span>
+            </a>
+            <a href="UKR/index.html">
+              <code>UKR</code>
+              <span>Ukraine</span>
+            </a>
+            <a href="ARE/index.html">
+              <code>ARE</code>
+              <span>United Arab Emirates</span>
+            </a>
+            <a href="GBR/index.html">
+              <code>GBR</code>
+              <span>United Kingdom</span>
+            </a>
+            <a href="USA/index.html">
+              <code>USA</code>
+              <span>United States</span>
+            </a>
+            <a href="URY/index.html">
+              <code>URY</code>
+              <span>Uruguay</span>
+            </a>
+            <a href="UZB/index.html">
+              <code>UZB</code>
+              <span>Uzbekistan</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-V">
+          <h2>V</h2>
+          <div class="names">
+            <a href="VUT/index.html">
+              <code>VUT</code>
+              <span>Vanuatu</span>
+            </a>
+            <a href="VEN/index.html">
+              <code>VEN</code>
+              <span>Venezuela</span>
+            </a>
+            <a href="VNM/index.html">
+              <code>VNM</code>
+              <span>Viet Nam</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-Y">
+          <h2>Y</h2>
+          <div class="names">
+            <a href="YEM/index.html">
+              <code>YEM</code>
+              <span>Yemen</span>
+            </a>
+          </div>
+        </div>
+        <div class="letters" id="letter-Z">
+          <h2>Z</h2>
+          <div class="names">
+            <a href="ZMB/index.html">
+              <code>ZMB</code>
+              <span>Zambia</span>
+            </a>
+            <a href="ZWE/index.html">
+              <code>ZWE</code>
+              <span>Zimbabwe</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="sources">
+        <b>Sources and reuse</b>
+        <p>
+          National series from the UNICEF Data Warehouse, WHO/UNICEF WUENIC 2025 revision and UN IGME, retrieved 23 December 2026, 
+          <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>
+          .
+        </p>
+        <p>
+          The World Bank, World Development Indicators, Global Tuberculosis Report, World Health Organization (WHO). SH.TBS.INCD, retrieved 19 December 2026, 
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+           and 
+          <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">World Bank dataset terms</a>
+          .
+        </p>
+        <p>
+          Adaptations include national selections, alignment by year, rounded displays, trends and scenarios using DSIR 
+          1.0.0
+          . Missing observations remain missing. Thresholds follow 
+          <a href="https://sdgs.un.org/goals/goal3">UN SDG 3.2</a>
+          .
+        </p>
+        <details>
+          <summary>Open the data sources</summary>
+          <p>
+            <a href="https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,IMMUNISATION,1.0/.IM_MCV2+IM_DTP3.?format=csv&amp;startPeriod=2015&amp;endPeriod=2025">IM_MCV2 · Measles, second dose</a>
+               
+            2026-12-23T13:01:09Z
+          </p>
+          <p>
+            <a href="https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,IMMUNISATION,1.0/.IM_MCV2+IM_DTP3.?format=csv&amp;startPeriod=2015&amp;endPeriod=2025">IM_DTP3 · DTP, third dose</a>
+               
+            2026-12-23T13:01:09Z
+          </p>
+          <p>
+            <a href="https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME,1.0/.CME_MRY0T4+CME_MRM0._T?format=csv&amp;startPeriod=2015&amp;endPeriod=2025">CME_MRY0T4 · Under-five mortality</a>
+               
+            2026-12-23T13:01:13Z
+          </p>
+          <p>
+            <a href="https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME,1.0/.CME_MRY0T4+CME_MRM0._T?format=csv&amp;startPeriod=2015&amp;endPeriod=2025">CME_MRM0 · Neonatal mortality</a>
+               
+            2026-12-23T13:01:13Z
+          </p>
+          <p>
+            <a href="https://api.worldbank.org/v2/en/indicator/SH.TBS.INCD?downloadformat=csv">SH.TBS.INCD · Tuberculosis incidence</a>
+               
+            2026-12-19T06:54:58Z
+          </p>
+          <p class="hint">These external links require the internet and may return revised data. Retain credits, notices and licence terms when sharing.</p>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>

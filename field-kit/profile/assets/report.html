@@ -1,0 +1,90 @@
+<style>{{HTML(paste(readLines("assets/profile.css"), collapse = "\n"))}}</style>
+<div class="shell">
+<header class="brand">
+  <div><b>DSIR</b><span>Country health profile</span></div>
+  <em>{{mode.label}}</em>
+</header>
+<div class="hero">
+  <div>
+    <div class="kicker">{{region}} &nbsp; / &nbsp; {{request$code}}</div>
+    <h1>{{country}}</h1>
+    <p>Immunization, child survival and tuberculosis<br>{{period}}</p>
+    <div class="stamp">{{provider}} &nbsp; · &nbsp; Retrieved {{retrieved}}</div>
+  </div>
+  {{HTML(country_map(request$code))}}
+</div>
+<nav aria-label="Report sections">
+  <a href="#overview">Overview</a><a href="#coverage">Data availability</a>
+  <a href="#vaccines">Immunization</a><a href="#survival">Child survival</a>
+  <a href="#tb">Tuberculosis</a><a href="#sources">Sources &amp; data</a>
+</nav>
+<section id="overview">
+  <div class="kicker">01 &nbsp; / &nbsp; National estimates</div>
+  <h2>Five indicators at a glance</h2>
+  <div class="toggle">
+    <input type="radio" id="latest" name="view" checked><label for="latest">Latest available</label>
+    <input type="radio" id="common" name="view" {{if (is.na(common)) "disabled" else ""}}><label for="common">{{common.label}}</label>
+    <div class="latest">
+      <p>{{overview_text(profile)}} {{if (is.na(common)) "No year has estimates for all five indicators." else ""}}</p>
+      {{HTML(summary_table(profile, profile$last))}}
+    </div>
+    {{HTML(common.view)}}
+  </div>
+  <p class="note">The year selector applies only to this table. Each miniature trend uses its own scale. Select an indicator for its full series.</p>
+</section>
+<section id="coverage">
+  <div class="kicker">02 &nbsp; / &nbsp; Data availability</div>
+  <h2>Which years have data?</h2>
+  <p>{{available}} of {{nrow(profile$grid)}} indicator–year combinations have an estimate. Missing values are never counted as zero.</p>
+  {{HTML(availability(profile))}}
+  <p class="note">Blue cells indicate an available estimate. A dash marks a missing year in this extract.</p>
+</section>
+<section id="vaccines">
+  <div class="kicker">03 &nbsp; / &nbsp; Immunization</div>
+  <h2>Vaccination coverage</h2>
+  <div class="split">
+    {{HTML(chart(profile, c(2, 1), "<b class='blue'>● MCV2</b> &nbsp; <b class='rust'>– – DTP3</b> &nbsp; · &nbsp; Coverage (%)"))}}
+    <div class="insight">
+      <h3>{{HTML(vaccine_text(profile$series[[1]], "MCV2"))}}</h3>
+      <p>{{HTML(vaccine_text(profile$series[[2]], "DTP3"))}}</p>
+      <p class="note">MCV2 measures coverage by the locally recommended age. DTP3 measures third-dose coverage among one-year-olds. These measures describe different vaccination schedules.</p>
+    </div>
+  </div>
+</section>
+<section id="survival">
+  <div class="kicker">04 &nbsp; / &nbsp; Child survival</div>
+  <h2>Mortality in early life</h2>
+  <p>{{HTML(mortality_text(profile, 3))}} {{HTML(mortality_text(profile, 4))}} Neonatal deaths are included in under-five mortality.</p>
+  {{if (length(notes)) tags$p(class = "note", paste(notes, collapse = " "))}}
+  <div class="duo">
+    {{HTML(chart(profile, 3, "Under five years · per 1,000 live births"))}}
+    {{HTML(chart(profile, 4, "First 28 days · per 1,000 live births"))}}
+  </div>
+  <p class="note">Shading shows the bounds supplied with the estimates, where available. Changes in point estimates alone do not establish statistical significance.</p>
+</section>
+<section id="tb">
+  <div class="kicker">05 &nbsp; / &nbsp; Tuberculosis</div>
+  <h2>Estimated TB incidence</h2>
+  <div class="split">
+    {{HTML(chart(profile, 5, "Annual incidence per 100,000 population"))}}
+    <div class="insight">
+      {{HTML(tb_text(profile$series[[5]]))}}
+      <p class="note">This indicator measures estimated incidence. Counts of TB notifications are a different measure.</p>
+    </div>
+  </div>
+</section>
+<section id="sources">
+  <div class="kicker">06 &nbsp; / &nbsp; Sources &amp; data</div>
+  <h2>Inspect the underlying estimates</h2>
+  <p>Expand an indicator to see annual values, population selection and retrieval time in UTC. A dash means that a value or bound is unavailable. Source links require internet access and may return revised values or additional population groups.</p>
+  {{HTML(source_tables(profile))}}
+  <div class="method">
+    <h3>How this profile was prepared</h3>
+    <p>{{mode.label}} · {{request$code}} · {{period}} · R {{as.character(getRversion())}}</p>
+    <p>National estimates are aligned by year. Lines break at gaps. Values are rounded for display. Charts and summaries are derived from the series above.</p>
+    {{if (request$bundled) HTML(paste0( '<p>UNICEF Data Warehouse · WHO/UNICEF national immunization estimates (WUENIC), 2025 revision, and UN IGME child mortality estimates · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>.</p>', '<p>The World Bank: World Development Indicators: Global Tuberculosis Report, World Health Organization (WHO). SH.TBS.INCD, WDI updated 11 November 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">World Bank dataset terms</a>. Retain these credits and terms when sharing.</p>')) else HTML('<p>DSIR queried the WHO GHO legacy OData API. Review <a href="https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions">WHO data terms</a> and each producer’s terms before sharing this output.</p>')}}
+    <p>Outline data from <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/">Natural Earth</a>.</p>
+  </div>
+</section>
+<footer>DSIR &nbsp; / &nbsp; Country health profile &nbsp; · &nbsp; {{country}} <a href="#overview">Back to overview ↑</a></footer>
+</div>

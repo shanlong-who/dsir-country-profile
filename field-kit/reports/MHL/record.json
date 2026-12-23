@@ -1,0 +1,68 @@
+{
+  "country": "MHL",
+  "mode": "offline",
+  "year_from": 2015,
+  "year_to": 2025,
+  "generator": "DSIR Field Kit 1.0",
+  "R": "4.6.2",
+  "DSIR": "1.0.0",
+  "source_snapshot_sha256": "a00cd8524ea6a24d948bbb3642f23d824eb6fcbd08346b4e3c02aa345cd33b63",
+  "data_source": "UNICEF Data Warehouse and World Bank WDI",
+  "retrieved": ["2026-12-23T13:01:09Z", "2026-12-23T13:01:13Z", "2026-12-19T06:54:58Z"],
+  "available": 52,
+  "requested_cells": 55,
+  "common_year": 2024,
+  "indicators": [
+    {
+      "source_id": "IM_MCV2",
+      "indicator": "Measles, second dose",
+      "unit": "coverage (%)",
+      "selection": "WHO/UNICEF estimates by the locally recommended age.",
+      "source_url": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,IMMUNISATION,1.0/.IM_MCV2+IM_DTP3.?format=csv&startPeriod=2015&endPeriod=2025",
+      "terms": "https://creativecommons.org/licenses/by/3.0/igo/"
+    },
+    {
+      "source_id": "IM_DTP3",
+      "indicator": "DTP, third dose",
+      "unit": "coverage (%)",
+      "selection": "WHO/UNICEF estimates among one-year-olds.",
+      "source_url": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,IMMUNISATION,1.0/.IM_MCV2+IM_DTP3.?format=csv&startPeriod=2015&endPeriod=2025",
+      "terms": "https://creativecommons.org/licenses/by/3.0/igo/"
+    },
+    {
+      "source_id": "CME_MRY0T4",
+      "indicator": "Under-five mortality",
+      "unit": "per 1,000 live births",
+      "selection": "Both sexes, under five years, all wealth groups.",
+      "source_url": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME,1.0/.CME_MRY0T4+CME_MRM0._T?format=csv&startPeriod=2015&endPeriod=2025",
+      "terms": "https://creativecommons.org/licenses/by/3.0/igo/"
+    },
+    {
+      "source_id": "CME_MRM0",
+      "indicator": "Neonatal mortality",
+      "unit": "per 1,000 live births",
+      "selection": "Both sexes, days 0–27.",
+      "source_url": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME,1.0/.CME_MRY0T4+CME_MRM0._T?format=csv&startPeriod=2015&endPeriod=2025",
+      "terms": "https://creativecommons.org/licenses/by/3.0/igo/"
+    },
+    {
+      "source_id": "SH.TBS.INCD",
+      "indicator": "Tuberculosis incidence",
+      "unit": "per 100,000 people per year",
+      "selection": "Estimated annual incidence, all ages.",
+      "source_url": "https://api.worldbank.org/v2/en/indicator/SH.TBS.INCD?downloadformat=csv",
+      "terms": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "age_source": null,
+  "age": {
+    "status": "offline",
+    "detail": "The offline extract has child mortality probabilities only. A live run can also request age-specific death rates.",
+    "retrieved": null
+  },
+  "age_definitions": null,
+  "observations_sha256": "d58d02b408c85ce4dbedeadc526d24d123e1e7064448e6986e790c97d89c3e39",
+  "targets_sha256": "ec83e6adbc7518c6916cb056878b7005ac6a1bd25bc5a6e8d898b0381d6ee8b1",
+  "life_table_sha256": null,
+  "reproduction": "Rscript run.R MHL offline 2015 2025"
+}

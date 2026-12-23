@@ -1,0 +1,3 @@
+"iso3","mode","rate_unit","sdg","indicator","observed_years","first_year","latest_year","latest_rate","target_2030","difference_from_target","current_position","annual_reduction_pct","endpoint_reduction_pct","opposite_directions","required_reduction_pct","scenario_2030","scenario_position"
+"UGA","offline","per 1000 live births","3.2.1","Under-five mortality",10,2015,2024,48.7104683468247,25,23.7104683468247,"Above",1.76735750771707,1.89863098433122,FALSE,10.5213100031219,43.7680569188437,"Above"
+"UGA","offline","per 1000 live births","3.2.2","Neonatal mortality",10,2015,2024,21.3397488676111,12,9.3397488676111,"Above",0.940705156936061,0.972808344899323,FALSE,9.1485233876225,20.163257523009,"Above"

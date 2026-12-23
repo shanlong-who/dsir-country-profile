@@ -1,0 +1,3 @@
+"iso3","mode","rate_unit","sdg","indicator","observed_years","first_year","latest_year","latest_rate","target_2030","difference_from_target","current_position","annual_reduction_pct","endpoint_reduction_pct","opposite_directions","required_reduction_pct","scenario_2030","scenario_position"
+"JPN","offline","per 1000 live births","3.2.1","Under-five mortality",10,2015,2024,2.43375404904177,25,-22.5662459509582,"At or below",1.5054786971945,1.38618107080898,FALSE,0,2.22202596711173,"At or below"
+"JPN","offline","per 1000 live births","3.2.2","Neonatal mortality",10,2015,2024,0.867752023543302,12,-11.1322479764567,"At or below",0.812523306201418,0.659735337746914,FALSE,0,0.826297973038091,"At or below"

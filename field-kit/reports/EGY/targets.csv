@@ -1,0 +1,3 @@
+"iso3","mode","rate_unit","sdg","indicator","observed_years","first_year","latest_year","latest_rate","target_2030","difference_from_target","current_position","annual_reduction_pct","endpoint_reduction_pct","opposite_directions","required_reduction_pct","scenario_2030","scenario_position"
+"EGY","offline","per 1000 live births","3.2.1","Under-five mortality",10,2015,2024,22.3738314617559,25,-2.6261685382441,"At or below",1.79663679262398,1.86351188542441,FALSE,0,20.067743030967,"At or below"
+"EGY","offline","per 1000 live births","3.2.2","Neonatal mortality",10,2015,2024,13.8587854280193,12,1.8587854280193,"Above",1.0154274896964,1.11272930362963,FALSE,2.37163581233311,13.0355764689928,"Above"

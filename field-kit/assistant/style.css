@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+:root {
+  --ink: #102f3f; --teal: #006c69; --sea: #eaf5f2;
+  --muted: #445e69; --line: #c9dadb; --amber: #a95b08;
+}
+html { color-scheme: light; }
+body { margin: 0; color: var(--ink); background: white; font: 17px/1.55 "Segoe UI", Arial, sans-serif; }
+header { background: var(--ink); color: white; }
+.wrap { width: min(100% - 44px, 960px); margin: auto; }
+header .wrap, footer .wrap, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+header .wrap { padding-block: 17px; justify-content: space-between; }
+header a, header a:hover { color: white; }
+.brand { font-size: 15px; letter-spacing: .11em; text-transform: uppercase; font-weight: 650; }
+main { padding: 40px 0 28px; }
+a { color: var(--teal); text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+a:hover { color: var(--amber); }
+a:focus-visible, summary:focus-visible { outline: solid 3px #c87a0d; outline-offset: 4px; }
+h1, h2, h3 { line-height: 1.16; text-wrap: balance; }
+h1 { margin: 4px 0 12px; font: normal clamp(35px,5vw,55px)/1.07 Georgia,serif; }
+h2 { margin: 35px 0 15px; font-weight: 600; font-size: clamp(23px,3.5vw,29px); }
+h3 { margin: 23px 0 9px; }
+p, li { margin: 7px 0 11px; max-width: 80ch; text-wrap: pretty; }
+ul, ol { padding-left: 1.4em; }
+.meta { color: var(--teal); font-size: 14px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.lead { color: var(--muted); font-size: 19px; margin-bottom: 24px; }
+.result { border-top: 2px solid var(--teal); background: var(--sea); padding: 16px 23px; margin-bottom: 22px; }
+.result strong { font-size: clamp(24px,3vw,32px); line-height: 1.24; font-weight: 650; }
+.result p { margin: 8px 0 0; }
+.warn { color: #7c4104; border-left: 3px solid var(--amber); padding-left: 14px; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 24px 0; }
+figcaption, .small, footer { font-size: 15px; color: var(--muted); }
+figcaption { padding: 7px 0; }
+section { padding-top: 1px; }
+.end { border-top: 1px solid var(--line); margin-top: 28px; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-numeric: tabular-nums; }
+caption { text-align: left; margin: 0 0 9px; color: var(--muted); }
+th,td { text-align: left; border-bottom: 1px solid var(--line); padding: 8px 10px; }
+thead { background: var(--ink); color: white; }
+th { font-weight: 600; }
+tbody tr:nth-child(even) { background: #f4f9f8; }
+.numbers td, .numbers thead th:not(:first-child) { text-align: right; }
+.numbers { max-width: 780px; }
+table a { display: inline-block; padding-block: 3px; }
+nav { font-size: 16px; margin: 16px 0; }
+pre,code { font: 0.94em/1.56 Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+code { color: #074c50; }
+pre { background: #f4f8f8; border-left: 3px solid var(--teal); color: var(--ink); padding: 12px 16px; }
+pre code { font-size: inherit; color: inherit; }
+summary { cursor: pointer; color: var(--teal); font-weight: 600; }
+details { margin-top: 18px; }
+footer { border-top: 1px solid var(--line); margin: 4px 0 25px; padding-top: 15px; }
+footer .wrap { justify-content: space-between; }
+@media screen and (max-width: 650px) {
+  body { font-size: 16px; }
+  .wrap { width: calc(100% - 30px); }
+  main { padding-top: 22px; }
+  .result { padding: 14px; }
+  .lead { font-size: 17px; }
+  .brand { font-size: 13px; }
+  table { font-size: 14px; }
+  th,td { padding: 7px 4px; }
+  .directory, .directory tbody, .directory tr, .directory th, .directory td { display: block; }
+  .directory thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .directory tbody th { font-size: 17px; padding-top: 12px; }
+  .directory td { display: inline-block; padding: 10px 12px 10px 0; border-bottom: 0; }
+}
+@media print {
+  .wrap { width: 100%; }
+  body { font-size: 10pt; }
+  header, thead, header a { background: white; color: var(--ink); }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; margin-top: 16px; }
+  figcaption,footer,.small,table { font-size: 9pt; }
+  th,td { padding: 4px 6px; }
+  figure, tr, .result { break-inside: avoid; }
+  figure { margin-block: 10px; }
+  h2,h3 { break-after: avoid; }
+  nav, header a { display: none; }
+  main { padding-top: 10px; }
+}

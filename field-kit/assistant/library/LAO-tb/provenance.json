@@ -1,0 +1,99 @@
+{
+  "request": "DSIR1 offline LAO tb 2015 2025",
+  "indicator": "Tuberculosis incidence",
+  "country": "Lao PDR",
+  "iso3": "LAO",
+  "unit": "per 100,000 people per year",
+  "stratum": "All ages, national estimate",
+  "source": {
+    "mode": "offline",
+    "backend": "bundled CSV",
+    "source": "The World Bank: World Development Indicators: Global Tuberculosis Report, World Health Organization (WHO)",
+    "source_id": "SH.TBS.INCD",
+    "retrieved_at": "2026-12-19T06:54:58Z",
+    "source_url": "https://api.worldbank.org/v2/en/indicator/SH.TBS.INCD?downloadformat=csv",
+    "original_sha256": "5604ebd4aaedae5ad2314058481bbba805ba97d7ab96a38dcd1595e48290128e",
+    "file_sha256": "30a44f7be3fbdb284477357a87d52ab61e64d3c4c755703df955874af459e3ea",
+    "terms": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+    "licence": "CC BY 4.0 with World Bank dataset terms",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "National selection, 2015-2025 grid, missing years marked NA, column names standardized. No imputation.",
+    "selection_status": "verified file",
+    "input_rows": 55,
+    "selected_rows": 11
+  },
+  "coverage": {
+    "status": "partial coverage",
+    "years_with_values": 10,
+    "years_requested": 11,
+    "missing_years": 2025,
+    "endpoint_change": null,
+    "change_unit": "per 100,000 people per year",
+    "endpoint_annual_reduction_percent": null,
+    "age_group_changed": false
+  },
+  "notes": [],
+  "year_notes": [
+    {
+      "year": 2015,
+      "note": null,
+      "status": ""
+    },
+    {
+      "year": 2016,
+      "note": null,
+      "status": ""
+    },
+    {
+      "year": 2017,
+      "note": null,
+      "status": ""
+    },
+    {
+      "year": 2018,
+      "note": null,
+      "status": ""
+    },
+    {
+      "year": 2019,
+      "note": null,
+      "status": ""
+    },
+    {
+      "year": 2020,
+      "note": null,
+      "status": ""
+    },
+    {
+      "year": 2021,
+      "note": null,
+      "status": ""
+    },
+    {
+      "year": 2022,
+      "note": null,
+      "status": ""
+    },
+    {
+      "year": 2023,
+      "note": null,
+      "status": ""
+    },
+    {
+      "year": 2024,
+      "note": null,
+      "status": ""
+    },
+    {
+      "year": 2025,
+      "note": null,
+      "status": ""
+    }
+  ],
+  "versions": {
+    "R": "4.6.2",
+    "DSIR": "1.0.0"
+  },
+  "csv_sha256": "eee36d3d1ea7e08d1301e5c0e605ccdbf42c27c6ab38534b95f9f8f54e39feb1",
+  "script_sha256": "27a3f0016254620762ea5e8fed8a9fbaa83ae944b67dab54223a276115dcf282"
+}

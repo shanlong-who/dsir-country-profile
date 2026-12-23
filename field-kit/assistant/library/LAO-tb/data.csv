@@ -1,0 +1,12 @@
+"iso3","source","source_id","measure","year","estimate","lower","upper","unit","stratum","available"
+"LAO","offline","SH.TBS.INCD","tb",2015,182,NA,NA,"per 100,000 people per year","All ages, national estimate",TRUE
+"LAO","offline","SH.TBS.INCD","tb",2016,175,NA,NA,"per 100,000 people per year","All ages, national estimate",TRUE
+"LAO","offline","SH.TBS.INCD","tb",2017,168,NA,NA,"per 100,000 people per year","All ages, national estimate",TRUE
+"LAO","offline","SH.TBS.INCD","tb",2018,162,NA,NA,"per 100,000 people per year","All ages, national estimate",TRUE
+"LAO","offline","SH.TBS.INCD","tb",2019,155,NA,NA,"per 100,000 people per year","All ages, national estimate",TRUE
+"LAO","offline","SH.TBS.INCD","tb",2020,149,NA,NA,"per 100,000 people per year","All ages, national estimate",TRUE
+"LAO","offline","SH.TBS.INCD","tb",2021,143,NA,NA,"per 100,000 people per year","All ages, national estimate",TRUE
+"LAO","offline","SH.TBS.INCD","tb",2022,138,NA,NA,"per 100,000 people per year","All ages, national estimate",TRUE
+"LAO","offline","SH.TBS.INCD","tb",2023,132,NA,NA,"per 100,000 people per year","All ages, national estimate",TRUE
+"LAO","offline","SH.TBS.INCD","tb",2024,127,NA,NA,"per 100,000 people per year","All ages, national estimate",TRUE
+"LAO","offline","SH.TBS.INCD","tb",2025,NA,NA,NA,"per 100,000 people per year","All ages, national estimate",FALSE

@@ -1,0 +1,3 @@
+"iso3","mode","rate_unit","sdg","indicator","observed_years","first_year","latest_year","latest_rate","target_2030","difference_from_target","current_position","annual_reduction_pct","endpoint_reduction_pct","opposite_directions","required_reduction_pct","scenario_2030","scenario_position"
+"DJI","offline","per 1000 live births","3.2.1","Under-five mortality",10,2015,2024,48.8576538344729,25,23.8576538344729,"Above",3.14704887297892,3.14920579629371,FALSE,10.5662928097638,40.3282853957228,"Above"
+"DJI","offline","per 1000 live births","3.2.2","Neonatal mortality",10,2015,2024,27.0710417255712,12,15.0710417255712,"Above",2.24583911433197,2.24052780718687,FALSE,12.6802038907742,23.6219899799118,"Above"

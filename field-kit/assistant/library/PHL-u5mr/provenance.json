@@ -1,0 +1,99 @@
+{
+  "request": "DSIR1 offline PHL u5mr 2015 2025",
+  "indicator": "Under-five mortality rate",
+  "country": "Philippines",
+  "iso3": "PHL",
+  "unit": "per 1,000 live births",
+  "stratum": "Both sexes, under age five, national estimate across wealth groups",
+  "source": {
+    "mode": "offline",
+    "backend": "bundled CSV",
+    "source": "UNICEF Data Warehouse, UN Inter-agency Group for Child Mortality Estimation (UN IGME)",
+    "source_id": "CME_MRY0T4",
+    "retrieved_at": "2026-12-19T06:56:04Z",
+    "source_url": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME,1.0/PHL+LAO+VNM+PRK.CME_MRY0T4+CME_MRM0._T?format=csv&startPeriod=2015&endPeriod=2025",
+    "original_sha256": "efa41ecadc86c536ac9c64c480e1f64edc6dd64e0a2928714887531586b7b420",
+    "file_sha256": "6aa3087721d4d3a2a12591b809539c6142fc202e8de3d1cf049c4b41712044a1",
+    "terms": "https://data.unicef.org/data-for-action/unicef-indicators-on-the-state-of-children-and-women-now-100-percent-open-data-compliant/",
+    "licence": "CC BY 3.0 IGO",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "changes": "National selection, 2015-2025 grid, missing years marked NA, column names standardized. No imputation.",
+    "selection_status": "verified file",
+    "input_rows": 55,
+    "selected_rows": 11
+  },
+  "coverage": {
+    "status": "partial coverage",
+    "years_with_values": 10,
+    "years_requested": 11,
+    "missing_years": 2025,
+    "endpoint_change": null,
+    "change_unit": "per 1,000 live births",
+    "endpoint_annual_reduction_percent": null,
+    "age_group_changed": false
+  },
+  "notes": [],
+  "year_notes": [
+    {
+      "year": 2015,
+      "note": null,
+      "status": "A"
+    },
+    {
+      "year": 2016,
+      "note": null,
+      "status": "A"
+    },
+    {
+      "year": 2017,
+      "note": null,
+      "status": "A"
+    },
+    {
+      "year": 2018,
+      "note": null,
+      "status": "A"
+    },
+    {
+      "year": 2019,
+      "note": null,
+      "status": "A"
+    },
+    {
+      "year": 2020,
+      "note": null,
+      "status": "A"
+    },
+    {
+      "year": 2021,
+      "note": null,
+      "status": "A"
+    },
+    {
+      "year": 2022,
+      "note": null,
+      "status": "A"
+    },
+    {
+      "year": 2023,
+      "note": null,
+      "status": "A"
+    },
+    {
+      "year": 2024,
+      "note": null,
+      "status": "A"
+    },
+    {
+      "year": 2025,
+      "note": null,
+      "status": null
+    }
+  ],
+  "versions": {
+    "R": "4.6.2",
+    "DSIR": "1.0.0"
+  },
+  "csv_sha256": "e9061ec27603389462a9e50c7ff728782baabd87087d1334789c66dd00adf1f9",
+  "script_sha256": "62dfdf15d15db765ffef56631a9cdb5d23d12b32bd1c704eb4fa18a04a3fb939"
+}

@@ -1,0 +1,12 @@
+"iso3","source","source_id","measure","year","estimate","lower","upper","unit","stratum","available"
+"LAO","offline","CME_MRM0","nmr",2015,18.8840730967381,15.7285968313499,22.589216119532,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",TRUE
+"LAO","offline","CME_MRM0","nmr",2016,18.1574217455783,14.9373268062531,21.9852378906018,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",TRUE
+"LAO","offline","CME_MRM0","nmr",2017,17.4882719469524,14.2808295321415,21.3905349060392,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",TRUE
+"LAO","offline","CME_MRM0","nmr",2018,16.9319767331657,13.6024271016285,20.9091778218562,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",TRUE
+"LAO","offline","CME_MRM0","nmr",2019,16.3357928610576,12.8522607610214,20.4400708631448,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",TRUE
+"LAO","offline","CME_MRM0","nmr",2020,15.566419888954,11.9928585320382,19.7944815413271,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",TRUE
+"LAO","offline","CME_MRM0","nmr",2021,14.8570923666609,11.1871888967204,19.2079214087175,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",TRUE
+"LAO","offline","CME_MRM0","nmr",2022,14.2285438824635,10.4421348247901,18.7728421592603,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",TRUE
+"LAO","offline","CME_MRM0","nmr",2023,13.6391495803353,9.78973652998045,18.4814481397501,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",TRUE
+"LAO","offline","CME_MRM0","nmr",2024,13.12136282928,9.16669306829916,18.1948084538276,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",TRUE
+"LAO","offline","CME_MRM0","nmr",2025,NA,NA,NA,"per 1,000 live births","Both sexes, days 0 to 27, national estimate",FALSE

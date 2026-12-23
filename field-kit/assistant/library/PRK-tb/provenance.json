@@ -1,0 +1,99 @@
+{
+  "request": "DSIR1 offline PRK tb 2015 2025",
+  "indicator": "Tuberculosis incidence",
+  "country": "DPR Korea",
+  "iso3": "PRK",
+  "unit": "per 100,000 people per year",
+  "stratum": "All ages, national estimate",
+  "source": {
+    "mode": "offline",
+    "backend": "bundled CSV",
+    "source": "The World Bank: World Development Indicators: Global Tuberculosis Report, World Health Organization (WHO)",
+    "source_id": "SH.TBS.INCD",
+    "retrieved_at": "2026-12-19T06:54:58Z",
+    "source_url": "https://api.worldbank.org/v2/en/indicator/SH.TBS.INCD?downloadformat=csv",
+    "original_sha256": "5604ebd4aaedae5ad2314058481bbba805ba97d7ab96a38dcd1595e48290128e",
+    "file_sha256": "ef736a0b1d102d8829f3cba80e34ade0ad6ce08e93f6652f432195890102140c",
+    "terms": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+    "licence": "CC BY 4.0 with World Bank dataset terms",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "National selection, 2015-2025 grid, missing years marked NA, column names standardized. No imputation.",
+    "selection_status": "verified file",
+    "input_rows": 55,
+    "selected_rows": 11
+  },
+  "coverage": {
+    "status": "no estimates",
+    "years_with_values": 0,
+    "years_requested": 11,
+    "missing_years": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "endpoint_change": null,
+    "change_unit": "per 100,000 people per year",
+    "endpoint_annual_reduction_percent": null,
+    "age_group_changed": false
+  },
+  "notes": [],
+  "year_notes": [
+    {
+      "year": 2015,
+      "note": "",
+      "status": ""
+    },
+    {
+      "year": 2016,
+      "note": "",
+      "status": ""
+    },
+    {
+      "year": 2017,
+      "note": "",
+      "status": ""
+    },
+    {
+      "year": 2018,
+      "note": "",
+      "status": ""
+    },
+    {
+      "year": 2019,
+      "note": "",
+      "status": ""
+    },
+    {
+      "year": 2020,
+      "note": "",
+      "status": ""
+    },
+    {
+      "year": 2021,
+      "note": "",
+      "status": ""
+    },
+    {
+      "year": 2022,
+      "note": "",
+      "status": ""
+    },
+    {
+      "year": 2023,
+      "note": "",
+      "status": ""
+    },
+    {
+      "year": 2024,
+      "note": "",
+      "status": ""
+    },
+    {
+      "year": 2025,
+      "note": "",
+      "status": ""
+    }
+  ],
+  "versions": {
+    "R": "4.6.2",
+    "DSIR": "1.0.0"
+  },
+  "csv_sha256": "d5808f09be187356c962c3e56b021e7dc65c19984b81c94a738089343207a98d",
+  "script_sha256": "cf39b0b0d270a62eb3f86382a4e7bfe81abf2db2670a48aca0be516cdea79324"
+}
