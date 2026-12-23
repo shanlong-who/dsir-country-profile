@@ -160,3 +160,123 @@
 .reveal .controls { font-size: 8px; }
 .reveal.has-dark-background .controls, .reveal.has-dark-background .slide-number { color: white; }
 .reveal:has(section.cover.present) .slide-number { display: none!important; }
+
+/* Use native centering in scroll view. Keep the presentation layout for projection. */
+.reveal-scroll .reveal .slides section.slide { top: 50%!important; }
+@media screen and (orientation: portrait) and (max-width: 435px) {
+  .reveal-scroll .reveal .slides section.slide {
+    --unit: clamp(14px, min(4.65vw, 2.36vh), 19px);
+    top: 0!important;
+    left: 0!important;
+    transform: none!important;
+    width: 100%!important;
+    height: 100%!important;
+    display: flex!important;
+    flex-direction: column;
+    justify-content: safe center;
+    align-items: stretch;
+    padding: 4.5vw 6vw;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    font-size: var(--unit);
+    line-height: 1.34;
+  }
+  .reveal-scroll .reveal .slides section.slide > * { flex-shrink: 0; }
+  .reveal-scroll .reveal .slides section.slide h2 {
+    font-size: 1.58em;
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    margin: 0 0 .78em;
+    text-wrap: balance;
+  }
+  .reveal-scroll .reveal .slides section.slide h3 {
+    font-size: 1.07em;
+    margin: 0 0 .18em;
+  }
+  .reveal-scroll .reveal .slides section.cover h2 { font-size: 2em; }
+  .reveal-scroll .reveal .slides section.cover .intro {
+    position: static;
+    order: -1;
+    font-size: .78em;
+    margin: 0 0 1em;
+  }
+  .reveal-scroll .reveal .slides section.cover p { font-size: 1em; }
+  .reveal-scroll .reveal .slides section.cover .country {
+    position: static;
+    width: 100%;
+    height: 32vh;
+    margin-top: 3vh;
+  }
+  .reveal-scroll .reveal .slides section.slide .source {
+    position: static;
+    width: auto;
+    margin: 1.25em 0 0;
+    font-size: .74em;
+    line-height: 1.34;
+  }
+  .reveal-scroll .reveal .slides section.slide .compact,
+  .reveal-scroll .reveal .slides section.slide .lead,
+  .reveal-scroll .reveal .slides section.slide .call,
+  .reveal-scroll .reveal .slides section.slide .title-only,
+  .reveal-scroll .reveal .slides section.slide .problem {
+    width: auto;
+    margin: 0 0 .55em;
+    letter-spacing: normal;
+    font-size: 1.04em;
+    line-height: 1.31;
+  }
+  .reveal-scroll .reveal .slides section.slide .problem { font-size: 1.21em; }
+  .reveal-scroll .reveal .slides section.slide .note,
+  .reveal-scroll .reveal .slides section.slide .aside-label { font-size: .81em; }
+  .reveal-scroll .reveal .slides section.slide .question { margin-top: .68em; }
+  .reveal-scroll .reveal .slides section.slide .columns {
+    display: block;
+    margin: .48em 0 0;
+  }
+  .reveal-scroll .reveal .slides section.slide .columns .column {
+    width: 100%!important;
+    font-size: 1em;
+    margin-bottom: .68em;
+  }
+  .reveal-scroll .reveal .slides section.slide .columns .column .big {
+    font-size: 1.75em;
+    margin-bottom: .25em;
+  }
+  .reveal-scroll .reveal .slides section.slide table {
+    font-size: .89em;
+    margin: .4em 0 1em;
+  }
+  .reveal-scroll .reveal .slides section.slide td,
+  .reveal-scroll .reveal .slides section.slide th { padding: .43em .28em; }
+  .reveal-scroll .reveal .slides section.slide .cell-output-display img {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+  }
+  .reveal-scroll .reveal .slides section.slide div.sourceCode { margin: .35em 0 .72em; }
+  .reveal-scroll .reveal .slides section.slide pre {
+    font-size: .78em;
+    max-width: 100%;
+    padding: .72em;
+  }
+  .reveal-scroll .reveal .slides section.slide pre code,
+  .reveal-scroll .reveal .slides section.slide pre code > span {
+    white-space: pre-wrap;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    margin: 0;
+    padding: 0;
+  }
+  .reveal-scroll .reveal .slides section.slide pre.numberSource code > span {
+    position: static;
+    left: auto;
+    width: 100%;
+    text-indent: 0;
+  }
+  .reveal-scroll .reveal .slides section.slide pre.numberSource code > span > a:first-child::before {
+    display: none;
+  }
+  .reveal-scroll .reveal .slides section.slide ol { margin: .3em 0 0 1.15em; width: 93%; }
+  .reveal-scroll .reveal .slides section.slide li { padding: 0; margin-bottom: .5em; }
+  .reveal-scroll .reveal .slides section.slide li p { margin: 0; }
+}

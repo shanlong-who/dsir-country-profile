@@ -1,6 +1,6 @@
 # DSIR country health profile
 
-[**DSIR Field Kit for 194 countries**](https://shanlong-who.github.io/dsir-country-profile/field-kit/) · [Country atlas](https://shanlong-who.github.io/dsir-country-profile/field-kit/atlas.html) · [Classroom materials](https://shanlong-who.github.io/dsir-country-profile/field-kit/#class) · [Check an AI answer](https://shanlong-who.github.io/dsir-country-profile/field-kit/assistant/guide.html) · [Offline kit and checksums](https://github.com/shanlong-who/dsir-country-profile/releases/tag/field-kit-v1.0.0)
+[**DSIR Field Kit for 194 countries**](https://shanlong-who.github.io/dsir-country-profile/field-kit/) · [Country atlas](https://shanlong-who.github.io/dsir-country-profile/field-kit/atlas.html) · [Classroom materials](https://shanlong-who.github.io/dsir-country-profile/field-kit/#class) · [Check an AI answer](https://shanlong-who.github.io/dsir-country-profile/field-kit/assistant/guide.html) · [Offline kit and checksums](https://github.com/shanlong-who/dsir-country-profile/releases/tag/field-kit-v1.0.1)
 
 The Field Kit adds three reports per country, a hands-on R workshop and scripts for checking public health estimates. The original four-country template and downloads are below.
 

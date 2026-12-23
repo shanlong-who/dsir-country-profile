@@ -14,13 +14,13 @@ write_start <- function(profiles, full = TRUE) {
   country.link <- if (full) "reports/index.html" else "atlas.html#PHL"
   header <- tags$header(class = "mast", id = "top", tags$strong(tags$b("DSIR"), "   /   Field Kit"),
     tags$nav(class = "nav", link_to("#country", "Reports"), link_to("#class", "Teaching"),
-      link_to("#ask", "Ask with AI")), tags$span(class = "stamp", "Edition 1.0    ·    December 2026"))
+      link_to("#ask", "Ask with AI")), tags$span(class = "stamp", "Edition 1.0.1    ·    December 2026"))
   hero <- tags$section(class = "cover",
     tags$div(flag("Global health data science with R"),
       tags$h1("Health indicators for 194 countries"),
       tags$p("Explore national estimates, teach a class or check an AI answer. Open the examples offline in your browser. Run the R scripts to change the years or request new data."),
       tags$p(class = "links", link_to("atlas.html", "Choose a country  →"),
-        link_to("https://github.com/shanlong-who/dsir-country-profile/releases/download/field-kit-v1.0.0/DSIR-Field-Kit-1.0-Public.zip","Download kit ↓"))),
+        link_to("https://github.com/shanlong-who/dsir-country-profile/releases/download/field-kit-v1.0.1/DSIR-Field-Kit-1.0.1-Public.zip","Download kit ↓"))),
     tags$figure(tags$figcaption("Philippines · Under-five mortality"),
       tags$div(class = "stamp", "Per 1,000 live births   /   Both sexes"),
       chart$children[[1]],
@@ -50,7 +50,7 @@ write_start <- function(profiles, full = TRUE) {
       fine("Extract the student archive before opening the workbook. Keep its data and scripts together.")),
     tagList(flag("Class materials"),
       panel("teach/instructor.html", "Teaching plan", "Timings, setup and troubleshooting"),
-      panel("teach/workshop.html", "Presentation", "19 classroom slides · arrow keys to navigate"),
+      panel("teach/workshop.html", "Presentation", "19 slides · scroll on a phone or use the arrow keys on a computer"),
       panel("teach/student.html", "Student workbook", "Exercises, data checks and the final assignment"),
       tags$p(class = "hint", "A4 print copies    ·    ", link_to("print/student.pdf", "Workbook"), "    ·    ",
         link_to("print/instructor.pdf", "Guide"))))

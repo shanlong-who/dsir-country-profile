@@ -7,10 +7,10 @@ library(htmltools)
 library(zip)
 library(pdftools)
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 2L) stop("Use Rscript website/attach-field-kit.R SITE PUBLIC_ZIP")
+if (!length(args) %in% 2:3) stop("Use Rscript website/attach-field-kit.R SITE PUBLIC_ZIP [PREVIOUS_PUBLIC_ZIP]")
 site <- normalizePath(args[1], winslash = "/", mustWork = TRUE)
 file <- normalizePath(args[2], winslash = "/", mustWork = TRUE)
-stopifnot(basename(file) == "DSIR-Field-Kit-1.0-Public.zip")
+stopifnot(basename(file) == "DSIR-Field-Kit-1.0.1-Public.zip")
 base <- "https://shanlong-who.github.io/dsir-country-profile/field-kit/"
 dest <- file.path(site, "field-kit")
 if (dir.exists(dest)) stop("Use a fresh base-site copy.")
@@ -20,6 +20,11 @@ originals <- file.path(site, c(routes, "sitemap.xml", "downloads/dsir-country-pr
 stopifnot(all(file.exists(originals)))
 sha <- function(path) unname(vapply(path, function(z) digest(file = z, algo = "sha256"), ""))
 old.downloads <- sha(originals[5:7])
+if (length(args) == 3L) {
+  previous <- normalizePath(args[3], winslash = "/", mustWork = TRUE)
+  stopifnot(basename(previous) == "DSIR-Field-Kit-1.0-Public.zip",
+            sha(previous) == "6021f229c56b334634fb38d6dc7fcc62436b03c736239bedb61185f20089b66d")
+}
 check_zip <- function(path) {
   z <- zip_list(path)$filename
   if (anyDuplicated(tolower(z)) || any(grepl(intToUtf8(92), z, fixed = TRUE)) || any(grepl("(^/|:|[.][.]|(^|/)(answers|solution)[.]|(^|/)[.]git|(^|/)[.]R)", z, ignore.case = TRUE)))
@@ -104,11 +109,12 @@ add_meta <- function(lines, rel, feature) {
 }
 intro <- "Explore five national health indicators for 194 countries, compare SDG 3.2 thresholds and teach a reproducible R workshop with DSIR."
 front <- add_meta(read_page(file.path(dest,"START.html")), "index.html", intro)
-front <- sub('href="https://github.com/shanlong-who/dsir-country-profile/releases/download/field-kit-v1.0.0/DSIR-Field-Kit-1.0-Public.zip"',
-             'href="DSIR-Field-Kit-1.0-Public.zip" download', front, fixed = TRUE)
+front <- sub('href="https://github.com/shanlong-who/dsir-country-profile/releases/download/field-kit-v1.0.1/DSIR-Field-Kit-1.0.1-Public.zip"',
+             'href="DSIR-Field-Kit-1.0.1-Public.zip" download', front, fixed = TRUE)
 save_page(front, file.path(dest, "index.html"))
 save_page(front, file.path(dest, "START.html"))
-stopifnot(file.copy(file, file.path(dest, basename(file))), any(grepl('href="DSIR-Field-Kit-1.0-Public.zip"', front, fixed = TRUE)))
+stopifnot(file.copy(file, file.path(dest, basename(file))), any(grepl('href="DSIR-Field-Kit-1.0.1-Public.zip"', front, fixed = TRUE)))
+if (length(args) == 3L) stopifnot(file.copy(previous, file.path(dest, basename(previous))))
 atlas <- read_page(file.path(dest, "atlas.html"))
 headings <- grep('<article class="country" id="',atlas, fixed = TRUE)
 jump <- grep('href="#directory">← All countries', atlas, fixed = TRUE)
