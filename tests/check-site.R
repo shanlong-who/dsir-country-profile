@@ -49,12 +49,20 @@ if (dir.exists(kit.site)) {
   }
   for (i in 1:3) {
     doc <- read_html(file.path(site, pages[i]), encoding = "UTF-8")
-    href <- xml_attr(xml_find_all(doc, "//main//a[@hreflang='en']"), "href")
-    stopifnot(sum(href == if (i == 1) "field-kit/" else "../field-kit/") == 1L)
+    href <- xml_attr(xml_find_all(doc, "//main//a[@hreflang]"), "href")
+    stopifnot(sum(href == if (i == 1) "field-kit/" else if (dir.exists(file.path(kit.site,"zh"))) paste0("../field-kit/", prefixes[i]) else "../field-kit/") == 1L)
   }
   stopifnot(snapshot_hash(file.path(kit.site, "START.html")) ==
             snapshot_hash(file.path(kit.site, "index.html")))
   message("Verified 194 country sets, teaching and assistant routes, site map and search metadata.")
+}
+if (dir.exists(file.path(kit.site, "zh"))) {
+  for (lang in c("zh", "fr")) {
+    translated <- setdiff(c(public, local), "profile/assets/report.html")
+    expected.pages <- c(expected.pages, file.path("field-kit", lang, translated))
+    urls <- c(urls, paste0(base.url, "field-kit/", lang, "/", sub("index[.]html$", "", public)))
+  }
+  stopifnot(length(urls) == 2358L, length(expected.pages) == 2425L)
 }
 map <- read_xml(file.path(site, "sitemap.xml"), options = "NONET")
 locations <- xml_text(xml_find_all(map, "//s:url/s:loc",

@@ -1,0 +1,92 @@
+DSIR	DSIR
+~/ 实用工具包	~/ Guide pratique
+国别报告	Rapports
+课堂教学	Cours
+AI 问答	IA
+1.0.1 版 · 2026 年 12 月	Édition 1.0.1 · Décembre 2026
+用 R 分析全球卫生数据	Analyser la santé mondiale avec R
+194 个国家的卫生指标	Indicateurs de santé de 194 pays
+查阅国家数据、准备一堂课，或核对 AI 的回答。下载英文工具包后，可离线浏览示例。用 R 脚本可以更改分析年份或查询新数据。	Consultez les données nationales, préparez un cours ou vérifiez une réponse de l’IA. Les exemples du kit anglais se consultent hors ligne. Les scripts R permettent de modifier la période ou de demander de nouvelles données.
+选择国家 →	Choisir un pays →
+下载英文工具包 ↓	Kit en anglais ↓
+菲律宾 · 5 岁以下儿童死亡率	Philippines · Mortalité avant 5 ans
+每千活产 · 男女合计	Pour 1 000 naissances vivantes · Deux sexes
+圆点为联合国儿童死亡率估算机构间小组（UN IGME）的估计值。水平线是可持续发展目标的阈值 25‰，虚线表示按相同年变化率延续至 2030 年的情景。	Les points indiquent les estimations du Groupe interorganisations des Nations Unies pour l’estimation de la mortalité juvénile (UN IGME). La ligne horizontale marque le seuil de 25 pour 1 000. Les tirets prolongent le rythme annuel jusqu’en 2030.
+查看情景分析 →	Examiner le scénario →
+01	01
+生成国别报告	Produire un rapport national
+输入一个国家代码即可生成卫生概况、可持续发展目标 3.2 进展和死亡率分析三份报告。每组报告都附有数据表和来源记录。	Un code pays suffit pour produire un profil sanitaire, un bilan de la cible 3.2 des ODD et une analyse de la mortalité. Chaque dossier comprend les tableaux et les sources.
+在 RStudio 中运行	Dans RStudio
+打开~	Ouvrez le projet dans~
+~文件夹中的项目。在~	. Modifiez le code pays dans~
+run.R	run.R
+~中修改国家代码，点击 Source。也可以在 RStudio 的终端输入以下命令。	~et cliquez sur Source. Vous pouvez aussi saisir cette commande dans le terminal de RStudio.
+离线数据覆盖 2015 至 2025 年。切换至 live 可查询世界卫生组织全球卫生观察站（GHO），也可查询分年龄死亡率。历史估计值可能修订。	La période incluse va de 2015 à 2025. Le mode live interroge l’Observatoire mondial de la santé (GHO) de l’OMS et peut inclure les taux de mortalité par âge. Les séries historiques peuvent être révisées.
+首次使用三个模块前的准备	Préparer les trois modules
+联网后，在 R 控制台安装一次所需的包。请使用 DSIR 1.0.0 或更高版本。	Avec une connexion internet, installez les paquets une fois dans la console R. Utilisez DSIR 1.0.0 ou une version ultérieure.
+打开~	Ouvrez~
+check-setup.R	check-setup.R
+~可查看已安装的版本，不会修改配置。	~pour vérifier les versions installées sans les modifier.
+浏览报告	Consulter les rapports
+全部国别报告 ↗	Tous les dossiers ↗
+每国三份报告及配套文件	Trois rapports et les fichiers associés par pays
+菲律宾 ↗	Philippines ↗
+比较各指标的最近年份和共同年份	Comparer les années les plus récentes et l’année commune
+老挝 ↗	Laos ↗
+区分零值与缺失值	Distinguer un zéro d’une donnée manquante
+越南 ↗	Viet Nam ↗
+比较拟合趋势与达到目标所需的变化速度	Comparer le rythme estimé au rythme requis
+朝鲜 ↗	Corée du Nord ↗
+查看不确定性区间和来源注释	Lire les bornes d’incertitude et la note sur la source
+02	02
+组织一堂课	Donner un cours
+表中有 2025 年这一行，就能把它当作死亡率趋势分析的最后一年吗？学生将核对数据，用两种方法计算年变化率，并说明选择依据。	Le tableau comporte une ligne pour 2025. Peut-on terminer l’analyse de la mortalité en 2025 ? Les élèves vérifient les données, calculent la variation annuelle de deux manières et justifient leur choix.
+60 分钟	60 minutes
+使用第 1 至 10 张幻灯片，完成前四道练习。	Utilisez les diapositives 1 à 10 et les quatre premiers exercices.
+180 分钟	180 minutes
+继续到第 19 张，完成疫苗接种率练习、AI 回答评析和越南案例作业。	Poursuivez jusqu’à la diapositive 19 avec un exercice sur la vaccination, une critique de réponse de l’IA et un devoir sur le Viet Nam.
+下载学生材料 ↓	Dossier des élèves ↓
+先解压，再打开练习册。请将数据与脚本保存在一起。	Décompressez le dossier avant d’ouvrir le cahier. Conservez les données et les scripts ensemble.
+课程材料	Supports de cours
+授课指南 ↗	Guide pédagogique ↗
+时间安排、课前准备与常见问题	Durée, préparation et dépannage
+课堂幻灯片 ↗	Diaporama ↗
+共 19 张，手机上下滚动，电脑用方向键翻页	19 diapositives. Faites défiler sur téléphone ou utilisez les flèches du clavier.
+学生练习册 ↗	Cahier d’exercices ↗
+课堂练习、数据检查与结课作业	Exercices, vérification des données et devoir final
+A4 打印版 ·~	Impression A4 ·~
+练习册	Cahier
+~·~	~·~
+指南	Guide
+03	03
+核对 AI 的回答	Vérifier une réponse de l’IA
+选择一个能用公开数据回答的问题。打开	Choisissez une question sur des données publiques. Dans~
+国别手册	l’atlas
+中的国家页面，展开 AI 区域，将该国数据复制到对话框，附上你的问题，再对照表格检查回答。	, ouvrez la fiche d’un pays et dépliez la rubrique IA. Copiez les données dans une conversation, ajoutez votre question et comparez la réponse au tableau.
+试试这个问题	Essayer un exemple
+2015 至 2024 年，菲律宾 5 岁以下儿童死亡率有何变化？	Comment la mortalité avant 5 ans a-t-elle évolué aux Philippines entre 2015 et 2024 ?
+复制提示词与问题	Copier la consigne et la question
+选中并复制下方全部内容。如对话工具支持文本附件，本例只需附上~	Copiez tout le texte ci-dessous. Pour cet exemple, joignez uniquement~
+evidence.txt	evidence.txt
+。	~si les fichiers texte sont acceptés.
+工具包不会向 AI 服务发送数据。请勿在对话中粘贴病人资料、内部文件或账号凭据。	Ce kit ne transmet rien à un service d’IA. Excluez les données de patients, les documents internes et les identifiants.
+复核结果	Contrôler le résultat
+提问指南 ↗	Guide des questions ↗
+20 个示例及本地运行说明	20 exemples et les instructions pour exécuter le script local
+菲律宾示例 ↗	Exemple des Philippines ↗
+逐年数据、图表与可复现的 R 代码	Données annuelles, graphique et code R reproductible
+可复用的提示词 ↗	Consignes à réutiliser ↗
+生成一条 GHO、GHE、SDG 或离线查询指令	Préparer une requête GHO, GHE, ODD ou hors ligne
+四国教学数据摘录 ↗	Extrait pédagogique de quatre pays ↗
+菲律宾、老挝、越南和朝鲜的公开数据	Données publiques des Philippines, du Laos, du Viet Nam et de la Corée du Nord
+图表依据 UN IGME 估计值绘制。数据来自~	Graphique adapté des estimations de l’UN IGME via~
+联合国儿童基金会数据仓库	l’entrepôt de données de l’UNICEF
+，采用~	, sous licence~
+CC BY 3.0 IGO	CC BY 3.0 IGO
+~许可。2015 至 2024 年全国男女合计。DSIR 采用对数线性拟合，并按假设情景推算。	. Ensemble du pays, deux sexes, de 2015 à 2024. DSIR utilise un ajustement log-linéaire et un scénario conditionnel.
+来源与方法（英文）	Sources et méthodes (anglais)
+~·~	~·~
+工具包指南（英文）	Guide du kit (anglais)
+DSIR 文档	Documentation DSIR
+CRAN 上的 DSIR	DSIR sur le CRAN
+回到顶部 ↑	Haut de page ↑

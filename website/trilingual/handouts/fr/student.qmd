@@ -1,0 +1,229 @@
+---
+title: "Comment la mortalité des moins de cinq ans a-t-elle évolué ?"
+subtitle: "Atelier DSIR · Cahier de l’élève"
+lang: fr
+format:
+  html:
+    theme: none
+    css: paper.css
+    embed-resources: true
+    toc: false
+    code-copy: false
+    anchor-sections: false
+    link-citations: false
+    fig-responsive: true
+execute:
+  echo: false
+  error: false
+  warning: true
+  message: false
+---
+
+
+::: {.lead}
+Une collègue vous demande une phrase sur la survie des enfants aux Philippines. Le fichier contient une ligne pour 2025. Pouvez-vous inclure cette année dans votre constat ?
+:::
+
+Pendant la **première heure**, rédigez un constat que vous pouvez justifier. Si vous suivez le **cours de trois heures**, poursuivez avec les [exercices complémentaires](#extended) et le [travail individuel](#assignment). Après le cours court, vous pouvez faire ce travail chez vous.
+
+## Préparation {#get-ready}
+
+Décompressez tout le dossier. Dans une nouvelle session RStudio, ouvrez [lab.R](lab.R). Dans **Session**, choisissez **Set Working Directory**, puis **To Source File Location**. Le chemin du répertoire de travail doit se terminer par `teach`. Laissez `profile` au même niveau.
+
+Au besoin, installez les paquets une fois en ligne. Le cours se déroule ensuite hors connexion. DSIR 1.0.0 suffit.
+
+```r
+install.packages(c("DSIR", "digest", "ggplot2"))
+```
+
+Exécutez les blocs un par un avec **Ctrl + Entrée** ou **Cmd + Entrée**. Travaillez sur une copie personnelle. [data.R](data.R) fournit les contrôles et graphiques. Le [registre des sources](../profile/data/sources.csv) et les [notes sur les données](../profile/DATA-SOURCES.md) décrivent les fichiers d’origine.
+
+**Vous n’avez pas accès à R ?** Utilisez le tableau et la figure ci-dessous. Notez vos contrôles et faites le calcul à partir des deux extrémités avec une calculatrice. Vous validerez le code après avoir exécuté le script.
+
+## A. Pour quelles années a-t-on des estimations ? {#a-years}
+
+Exécutez le bloc A de `lab.R`. La fonction `read_country()` vérifie le fichier du pays à l’aide de son empreinte SHA-256 et du registre des sources. La fonction `select_series()` sélectionne un indicateur et vérifie qu’il existe exactement une ligne par an.
+
+```r
+source("data.R", encoding = "UTF-8")
+phl <- read_country("PHL")
+child <- select_series(phl, "CME_MRY0T4")
+child[c("year", "estimate", "availability")]
+```
+
+Le [taux de mortalité des moins de cinq ans](https://data.unicef.org/topic/child-survival/under-five-mortality/) exprime la probabilité de mourir avant son cinquième anniversaire pour 1 000 naissances vivantes. Cette série nationale couvre les deux sexes et tous les groupes de richesse.
+
+::: {.paper-only}
+### Notes d’analyse {#analysis-notes}
+
+Pays et population nationale
+
+Indicateur et dénominateur
+
+Producteur des données et date d’extraction
+:::
+
+::: {.chart-start}
+```{r}
+#| label: classroom-data
+library(DSIR)
+library(ggplot2)
+library(knitr)
+source("data.R", encoding = "UTF-8")
+phl <- read_country("PHL")
+child <- select_series(phl, "CME_MRY0T4")
+printed <- data.frame(Year = child$year,
+                      Estimate = ifelse(is.na(child$estimate), "NA",
+                                        sprintf("%.5f", child$estimate)),
+                      Availability = child$availability)
+kable(printed, align = c("l", "r", "l"))
+```
+:::
+
+::: {.source}
+Philippines, pour 1 000 naissances vivantes. Données adaptées des estimations du Groupe interorganisations des Nations Unies pour l’estimation de la mortalité juvénile (UN IGME), via UNICEF Data Warehouse, le 19 décembre 2026, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Le tableau arrondit les valeurs. Dans R, conservez la précision du CSV.
+:::
+
+::: {.exercise}
+**Notez** la dernière année renseignée, le nombre d’estimations utilisables et le nombre d’années écoulées. Que changerait le remplacement de `NA` par zéro ?
+:::
+
+## B. Que manque-t-il au graphique ? {#b-chart}
+
+Dans le bloc B, remplacez `integer()` par la plus longue suite continue d’années complètes que vous pouvez justifier. Il faut une seule estimation positive par année. Conservez le fichier d’origine.
+
+```r
+x <- mortality_window(child, years)
+rate_plot(x)
+rate_plot(x, bounds = TRUE)
+```
+
+```{r}
+#| label: student-chart
+#| fig-width: 9
+#| fig-height: 4.2
+#| fig-alt: "Mortalité des moins de cinq ans aux Philippines pour 1 000 naissances vivantes, avec les bornes annuelles du producteur. Le tableau précédent donne les valeurs par année."
+#| out-width: 100%
+rate_plot(child, bounds = TRUE)
+```
+
+**En binôme**, repérez l’année où l’estimation ponctuelle est la plus élevée. Comparez l’écart entre les bornes du producteur pour la première et la dernière année renseignées. Quelles données faudrait-il pour attribuer la tendance à un programme ?
+
+## C. Deux méthodes pour une même question {#c-methods .sheet}
+
+Complétez le bloc C. DSIR exprime le **taux annuel moyen de réduction** (AARR) sous forme de fraction. Multipliez cette fraction une seule fois par 100 pour obtenir un pourcentage annuel. Un taux positif indique une baisse, un taux négatif une hausse.
+
+```r
+# Practise the syntax on a fictional index.
+index <- c(80, 77, 79, 75)
+DSIR::aarr(2001:2004, index, method = "regression")
+```
+
+Essayez `method = "endpoint"` sur le même indice. Utilisez ensuite les années choisies et les estimations non arrondies. Avec `na.rm = FALSE`, les valeurs manquantes ne pourront pas modifier la période à votre insu.
+
+- **Régression.** On ajuste une droite au logarithme naturel des estimations de toutes les années retenues, en fonction du temps. Pour une pente `b`, la réduction annuelle vaut `1 - exp(b)`.
+- **Méthode des extrémités.** On cherche le taux annuel constant qui relie la première estimation à la dernière. Seules ces deux valeurs et la durée écoulée interviennent.
+
+::: {.exercise}
+**Faites une prévision.** Si vous augmentez seulement la valeur intermédiaire de 2017, quelle méthode donnera un résultat différent ? Justifiez votre réponse avant de tester sur une copie.
+:::
+
+## D. Vérifiez le calcul et rédigez le constat {#d-check}
+
+Dans le bloc D, faites votre propre calcul. Comparez la réduction sur toute la période au taux annuel.
+
+1. Comptez les années écoulées entre les deux dates.
+2. Trouvez le facteur annuel constant qui, appliqué chaque année pendant cette durée, fait passer de la première valeur à la dernière.
+3. Déduisez-en le taux de réduction. Comparez le résultat non arrondi à celui de la méthode des extrémités. Ajoutez un contrôle R qui arrête le script en cas de désaccord.
+
+::: {.exercise}
+**À remettre après une heure.** Dans une phrase, précisez le pays, la période, l’indicateur, l’unité, la méthode et le résultat annuel. Ajoutez une phrase sur la disponibilité des données ou l’incertitude. Citez la source en dessous. Échangez vos textes en binôme et vérifiez chaque chiffre.
+:::
+
+::: {.paper-only}
+### Résultats {#findings}
+
+Taux annuel moyen de réduction par régression
+
+Taux annuel moyen de réduction par la méthode des extrémités
+
+Réduction totale
+
+Interprétation et limite
+
+Source des données
+:::
+
+## Exercices complémentaires {#extended .sheet}
+
+### E. Un zéro enregistré est-il une donnée manquante ? {#e-zero}
+
+Exécutez le bloc E de `lab.R`. Pour la République démocratique populaire lao, la série donne le pourcentage de couverture par la deuxième dose de vaccin contenant une valence rougeole (MCV2).
+
+| Année | Couverture MCV2 | Disponibilité |
+|:-----|-------------:|:-------------|
+| 2015 | NA | Manquante |
+| 2016 | NA | Manquante |
+| 2017 | 0 % | Disponible |
+| 2024 | 54 % | Disponible |
+| 2025 | 58 % | Disponible |
+
+::: {.source}
+Années choisies dans les estimations OMS/UNICEF de la couverture vaccinale nationale (WUENIC), révision 2025. Données extraites d’UNICEF Data Warehouse le 19 décembre 2026, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/).
+:::
+
+1. Quelles lignes indiquent une valeur manquante ? Laquelle indique zéro ? Comment conserver cette distinction dans un tableau ?
+2. Calculez la variation en points de pourcentage et la variation relative entre 2024 et 2025. Pourriez-vous refaire les deux calculs à partir de 2017 ?
+3. Avant d’interpréter le zéro, quelle question poseriez-vous au producteur des données ?
+
+### F. Que change le choix de la période ? {#f-period}
+
+Dans le bloc F, comparez l’AARR par régression aux Philippines sur la période complète retenue, puis sur les cinq dernières années consécutives renseignées. Justifiez les périodes **avant** le calcul. Précisez les observations de chaque ajustement.
+
+### G. Vérifiez une affirmation attribuée à une IA {#g-ai}
+
+Évaluez cet exemple fictif. Vous n’avez besoin ni de compte auprès d’un service d’IA ni de connexion.
+
+> « De 2015 à 2025, le nombre de décès d’enfants de moins de cinq ans aux Philippines a diminué chaque année à un rythme constant grâce à la hausse de la couverture vaccinale. »
+
+Repérez au moins quatre problèmes. Reformulez le constat avec les données du cours. Proposez un contrôle reproductible pour chaque correction. N’envoyez jamais de données individuelles ni de fichiers internes à un outil d’IA.
+
+::: {.paper-only}
+### Vos contrôles {#checks}
+
+Variation en points de pourcentage
+
+Effet du choix de la période
+
+Problèmes dans l’affirmation fictive
+:::
+
+## Travail individuel {#assignment .sheet}
+
+La rédaction vous demande la même analyse pour le **Viet Nam**. Partez du script [assignment.R](assignment.R). Conservez les extraits d’origine sans les modifier.
+
+1. Lisez `VNM`, sélectionnez la série nationale sur la mortalité des moins de cinq ans et signalez les lacunes du fichier complet.
+2. Prenez la période indiquée en cours ou, à défaut, 2015–2024. Vérifiez qu’il existe une seule estimation positive par an. Donnez la première et la dernière estimation et leur unité.
+3. Avec DSIR, calculez l’AARR par régression et par la méthode des extrémités. Exprimez chaque résultat en pourcentage avec deux décimales.
+4. Refaites le calcul à partir des extrémités sans `aarr()`. Comparez les fractions avant arrondi. Joignez le contrôle à votre script.
+5. Enregistrez le graphique avec les bornes annuelles du producteur dans un nouveau fichier. Donnez-lui un nom unique et fixez les dimensions à 9 pouces sur 5.
+6. Rédigez une interprétation de 75 mots au plus. Expliquez pourquoi les méthodes peuvent donner des résultats différents. Précisez une limite. Sur une ligne distincte, indiquez la source, la date d’accès et la licence.
+
+**Remettez** le script R exécutable, le PNG et le paragraphe. Précisez la version de DSIR utilisée. Un camarade doit pouvoir reproduire vos résultats avec le kit dans une nouvelle session.
+
+| Critère | Points |
+|:-----------|-------:|
+| Pays, série, contrôles des années et unités corrects | 4 |
+| Deux méthodes de calcul de l’AARR et conversion correcte | 4 |
+| Calcul indépendant et contrôle de concordance | 3 |
+| Graphique avec unités et bornes identifiées | 3 |
+| Interprétation, limites et provenance | 4 |
+| Script reproductible et version du paquet | 2 |
+| **Total** | **20** |
+
+## Sources et réutilisation {#sources}
+
+- [Mortalité des moins de cinq ans, UN IGME](https://data.unicef.org/resources/dataset/under-five-mortality-data/) via UNICEF Data Warehouse, série `CME_MRY0T4`. L’exercice consiste à tracer les estimations nationales et à calculer les tendances.
+- [Estimations vaccinales OMS/UNICEF](https://data.unicef.org/resources/dataset/immunization/) via UNICEF Data Warehouse, série `IM_MCV2`. L’exercice porte sur la couverture de cinq années.
+- Les deux extraits datent du 19 décembre 2026 et conservent la licence [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Maintenez les mentions d’origine et décrivez vos modifications. Pour les autres séries, consultez les [notes sur les données](../profile/DATA-SOURCES.md).
+- Pour les méthodes, exécutez `help("aarr", package = "DSIR")`. Pour citer le logiciel, utilisez `citation("DSIR")`.

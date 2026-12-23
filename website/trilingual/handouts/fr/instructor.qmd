@@ -1,0 +1,114 @@
+---
+title: "Enseigner l’analyse de la mortalité des moins de cinq ans avec DSIR"
+subtitle: "Guide pédagogique pour un cours de 60 ou 180 minutes"
+lang: fr
+format:
+  html:
+    theme: none
+    css: paper.css
+    embed-resources: true
+    toc: false
+    code-copy: false
+    anchor-sections: false
+    link-citations: false
+    fig-responsive: true
+execute:
+  echo: false
+  error: false
+  warning: true
+  message: false
+---
+
+
+::: {.lead}
+Avant tout calcul, demandez de vérifier une affirmation sur la mortalité des enfants. Les deux parcours ont la même première heure. Le parcours long ajoute un contrôle de qualité, une critique d’une réponse d’IA et une analyse individuelle.
+:::
+
+**Ouvrez** le [diaporama](workshop.html) et le [cahier de l’élève](student.html) dans deux onglets. Le [script de travaux pratiques](lab.R) et le [script du travail individuel](assignment.R) utilisent les fichiers de cet ordinateur.
+
+## À qui s’adresse ce cours ? {#audience}
+
+Ce cours s’adresse aux analystes et aux étudiants en santé publique capables d’ouvrir un script et d’exécuter une ligne dans R. Associez un débutant à quelqu’un de plus expérimenté. Après le graphique, changez de personne au clavier. Aucun cours préalable d’épidémiologie ni compte d’IA n’est nécessaire.
+
+Après 60 minutes, chacun doit pouvoir choisir une période valide dans un tableau annuel, vérifier à la main un résultat de DSIR et rédiger un constat avec les unités. Après 180 minutes, chacun doit aussi savoir distinguer une donnée manquante d’un zéro, repérer les erreurs d’une réponse d’IA et reproduire l’analyse pour un autre pays.
+
+## Avant le cours {#preparation}
+
+1. Décompressez tout le kit. Laissez `teach` et `profile` au même niveau. Dans RStudio, ouvrez `teach/check.R`. Sous **Session**, choisissez **Set Working Directory**, puis **To Source File Location**.
+2. Installez les paquets une fois en ligne. Sautez cette étape si vous disposez déjà de versions compatibles.
+
+```r
+install.packages(c("DSIR", "digest", "ggplot2"))
+```
+
+3. Redémarrez R. Vérifiez que le chemin affiché par `getwd()` se termine par `teach`, puis exécutez ce contrôle dans le kit décompressé. DSIR 1.0.0 suffit. Répétez le contrôle après chaque mise à jour.
+
+```r
+source("check.R", encoding = "UTF-8")
+```
+
+4. Attendez le message **Classroom files and packages are ready**. Le script vérifie le registre des sources, les fichiers des pays et la disponibilité des fonctions DSIR sans interroger les API.
+5. Ouvrez `workshop.html` dans un navigateur. Utilisez les flèches et la touche **Échap** pour la vue d’ensemble. Sur téléphone, faites défiler les pages verticalement. Le cours court s’arrête à la diapositive 10. Les horaires ci-dessous précisent les transitions entre travail en groupe et travail individuel.
+6. Distribuez le cahier, les scripts de départ et les dossiers de données. Avant le cours, testez un poste d’élève sans connexion.
+
+**Aucun outil de rendu nécessaire pour le cours.** Les pages HTML fonctionnent hors connexion. Consultez le [guide des sources](README.md) pour les modifier et les recréer. L’accès aux sites des producteurs exige une connexion.
+
+### Préparez le travail individuel {#set-assignment}
+
+L’exercice sur le Viet Nam porte par défaut sur 2015–2024. Pour un devoir noté, vous pouvez choisir à l’avance une autre année de départ sans l’annoncer. Gardez la même année finale et vérifiez que la période contient au moins trois années consécutives avec des estimations positives. Communiquez les dates au début de l’exercice. Demandez de justifier le calcul à partir de ces dates pour éviter la simple copie d’un rapport type.
+
+## Première heure {#first-hour .sheet}
+
+| Minutes | Diapos | Activité et résultat attendu |
+|:--|:--|:--|
+| 0–5 | 1–3 | La ligne de 2025 permet-elle de conclure sur la mortalité de cette année ? Faites voter avant de montrer les estimations. Les élèves nomment l’événement et le dénominateur. |
+| 5–15 | 4 | Lancez A. En binôme, comptez séparément lignes, estimations et années écoulées. Une personne lit la source et l’unité à voix haute. |
+| 15–26 | 5–6 | Lancez B. Montrez les points seuls, puis les bornes annuelles. Demandez ce que cela change dans l’interprétation. Faites repérer le pic. |
+| 26–39 | 7–8 | Terminez C et D. Comparez les deux taux. Tracez une graduation par année retenue et comptez les intervalles. Vérifiez le calcul avec les deux extrémités non arrondies. |
+| 39–50 | 9 | Les binômes rédigent leur constat. Une personne le lit, l’autre vérifie source, unités, période et méthode. Inversez les rôles. |
+| 50–60 | 10 | Un binôme présente ses contrôles. Chacun remet une phrase corrigée, une limite et une source. Demandez l’effet d’une modification d’une valeur intermédiaire sur les deux méthodes. |
+
+**Évaluation rapide sur 4 points.** Accordez un point par critère pour la population et l’unité correctes, le choix justifié de la période, le résultat annuel bien identifié et la limite accompagnée d’une source vérifiable. Si une personne confond réduction totale et annuelle, reprenez D avant le devoir.
+
+## Deux heures supplémentaires {#additional-hours}
+
+| Minutes | Diapos | Activité et résultat attendu |
+|:--|:--|:--|
+| 60–70 | 10 | Pause. Laissez la question de fin de séance à l’écran. |
+| 70–85 | 11–12 | Exécutez E pour le Laos. Les binômes distinguent les observations de 2015, 2016 et 2017, puis calculent la variation de 2024 à 2025. |
+| 85–100 | 13–14 | Choisissez une période plus courte avant le calcul. Terminez F. Quelles années ont changé ? Quelle méthode a été conservée ? |
+| 100–112 | 15 | Les binômes repèrent au moins quatre problèmes dans la réponse fictive de l’IA. Demandez les lignes ou les calculs à l’appui. |
+| 112–142 | 16 | Distribuez [assignment.R](assignment.R). Chacun travaille seul sur le Viet Nam. Réservez dix minutes au paragraphe et au graphique. |
+| 142–157 | 17 | Échangez les scripts. Les partenaires redémarrent R et reproduisent les deux pourcentages. Faites comparer les calculs non arrondis de la méthode des extrémités. |
+| 157–172 | 18 | Les binômes expliquent les écarts éventuels. Convenez des corrections à partir des [critères du devoir](student.html#assignment). |
+| 172–180 | 19 | Chacun indique un contrôle à refaire avant d’actualiser un rapport national. Recueillez le script, le graphique et le paragraphe. |
+
+## En cas de résultat inattendu {#troubleshooting .sheet}
+
+| Problème | Solution |
+|:--|:--|
+| R ne trouve pas `data.R` | Rouvrez `lab.R` dans le dossier `teach` décompressé et réglez le répertoire de travail sur celui du fichier. |
+| R ne trouve pas un paquet | Travaillez à deux sur un poste équipé. Poursuivez avec le cahier pendant l’installation. |
+| Empreinte ou source non conforme | Restaurez le CSV, son empreinte et le registre à partir d’un kit intact. Ne réenregistrez pas le CSV avec un tableur et ne modifiez jamais son empreinte pour contourner le contrôle. |
+| Message « Choose an explicit period » | Affichez la série entière avec le champ de disponibilité. Faites identifier la première et la dernière observation admissibles et les lacunes éventuelles entre les deux. |
+| Écart d’un facteur 100 | Examinez la valeur brute de `aarr()`. Multipliez la fraction une seule fois par 100 pour l’affichage. |
+| Léger écart avec la méthode des extrémités | Gardez la précision du CSV. Comptez les années écoulées et comparez les fractions avant arrondi. |
+| Poste sans R | Utilisez le tableau et les figures du cahier. Calculez le taux à partir des extrémités et critiquez la phrase attribuée à l’IA. Évaluez le code après son exécution sur un poste équipé. |
+
+### Poursuivre avec le kit complet {#full-kit}
+
+Ouvrez le dossier `profile` du kit complet et son terminal. Une fois l’environnement de production des rapports prêt, lancez `Rscript run.R PHL offline`. Comparez la dernière année renseignée pour la mortalité des moins de cinq ans, le producteur et l’unité avec les résultats du cours. Un autre rapport peut donner un taux annuel différent selon la période ou la méthode.
+
+Lors d’une actualisation en ligne, notez la date de requête et la version de la source. Vérifiez les révisions des estimations historiques avant de conclure à une nouvelle tendance. Conservez les deux extraits. Le résultat en ligne et les chiffres du cours ne constituent pas des preuves indépendantes.
+
+**Vérification d’une réponse d’IA.** Dans `assistant/guide.html`, sélectionnez la mortalité des moins de cinq ans aux Philippines. Comparez les années, la source et la population avec l’exercice. Faites justifier la période à partir du champ de disponibilité. Vérifiez les unités avant de comparer les résultats à une réponse d’IA.
+
+### Activités facultatives pour d’autres cours {#optional}
+
+- Pour les débutants, proposez une vérification de tableau dans [cataScience](https://shanlong-who.github.io/cata/?lang=en) avant l’analyse de la mortalité.
+- En visualisation, utilisez [ggforma](https://shanlong-who.github.io/ggforma/) pour produire des libellés multilingues. Gardez les unités et les sources visibles dans chaque langue.
+- Pour étudier les effectifs, ouvrez [l’exemple exmort](https://shanlong-who.github.io/excess-mortality/) sur les décès enregistrés par mois. Il exige une autre série que les probabilités annuelles de décès avant cinq ans utilisées ici.
+
+### Réutilisation et sources {#reuse}
+
+Seules des estimations nationales agrégées sont utilisées. Conservez les mentions d’origine, le [registre des sources](../profile/data/sources.csv) et les [notes sur les données](../profile/DATA-SOURCES.md) dans toute adaptation. Les extraits d’UNICEF Data Warehouse du 19 décembre 2026 couvrent la mortalité estimée par l’UN IGME et la couverture vaccinale OMS/UNICEF révisée en 2025. Les élèves sélectionnent et représentent les observations puis calculent les tendances descriptives. La licence [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) s’applique à ces séries. Les autres séries ont leurs propres conditions.

@@ -1,0 +1,229 @@
+---
+title: "5 岁以下儿童死亡率发生了什么变化？"
+subtitle: "DSIR 工作坊 · 学生练习册"
+lang: zh-CN
+format:
+  html:
+    theme: none
+    css: paper.css
+    embed-resources: true
+    toc: false
+    code-copy: false
+    anchor-sections: false
+    link-citations: false
+    fig-responsive: true
+execute:
+  echo: false
+  error: false
+  warning: true
+  message: false
+---
+
+
+::: {.lead}
+同事需要用一句话概括菲律宾儿童生存状况的变化。文件里有 2025 年这一行。写这句话时，能把 2025 年也算进去吗？
+:::
+
+**第一小时**的任务是写出一句有据可查的结论。参加**三小时课程**的同学请继续完成[拓展练习](#extended)和[个人作业](#assignment)。短课学员可在课后完成个人作业。
+
+## 课前准备 {#get-ready}
+
+先解压整个文件夹，再打开新的 RStudio 会话。打开 [lab.R](lab.R)，依次选择 **Session**、**Set Working Directory** 和 **To Source File Location**。工作目录应以 `teach` 结尾，`profile` 应与它位于同一级目录。
+
+如尚未安装所需的包，请联网安装一次。随后即可离线练习。DSIR 1.0.0 即可满足课程要求。
+
+```r
+install.packages(c("DSIR", "digest", "ggplot2"))
+```
+
+按 **Ctrl + Enter** 或 **Cmd + Enter** 逐段运行代码，在个人副本中保存结果。检查数据和绘图会用到 [data.R](data.R)。[来源登记表](../profile/data/sources.csv)和[数据说明](../profile/DATA-SOURCES.md)介绍了课程使用的原始文件。
+
+**今天无法使用 R？** 请参考下方的表格和图形，写下核查步骤，用计算器求出端点法的结果。编程任务请标为待完成，实际运行脚本后再确认。
+
+## A. 哪些年份有估计值？ {#a-years}
+
+运行 `lab.R` 的 A 段。`read_country()` 会依据 SHA-256 校验值和来源登记表核对国别文件。`select_series()` 会选取一个指标，并检查每年是否恰好有一行。
+
+```r
+source("data.R", encoding = "UTF-8")
+phl <- read_country("PHL")
+child <- select_series(phl, "CME_MRY0T4")
+child[c("year", "estimate", "availability")]
+```
+
+[5 岁以下儿童死亡率](https://data.unicef.org/topic/child-survival/under-five-mortality/)表示儿童在满 5 岁前死亡的概率，以每 1,000 名活产儿计。这里使用的是全国数据，涵盖男女儿童和所有财富组。
+
+::: {.paper-only}
+### 分析记录 {#analysis-notes}
+
+国家和全国目标人群
+
+指标和分母
+
+数据提供机构和获取日期
+:::
+
+::: {.chart-start}
+```{r}
+#| label: classroom-data
+library(DSIR)
+library(ggplot2)
+library(knitr)
+source("data.R", encoding = "UTF-8")
+phl <- read_country("PHL")
+child <- select_series(phl, "CME_MRY0T4")
+printed <- data.frame(Year = child$year,
+                      Estimate = ifelse(is.na(child$estimate), "NA",
+                                        sprintf("%.5f", child$estimate)),
+                      Availability = child$availability)
+kable(printed, align = c("l", "r", "l"))
+```
+:::
+
+::: {.source}
+菲律宾，每 1,000 名活产儿。数据来自联合国儿童死亡率估算机构间小组（UN IGME），经联合国儿童基金会（UNICEF）数据仓库获取，日期为 2026 年 12 月 19 日。许可为 [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)。表中估计值已四舍五入，使用 R 时请保留 CSV 中的原始精度。
+:::
+
+::: {.exercise}
+**请记录**最后一个有数值的年份、可用估计值的个数和首尾年份之间经过的年数。如果把 `NA` 换成零，会发生什么变化？
+:::
+
+## B. 图中没有显示什么？ {#b-chart}
+
+在 B 段中，把 `integer()` 换成你能说明选择理由的最长连续完整年份序列。每个年份应恰有一个正的估计值。请保留原文件。
+
+```r
+x <- mortality_window(child, years)
+rate_plot(x)
+rate_plot(x, bounds = TRUE)
+```
+
+```{r}
+#| label: student-chart
+#| fig-width: 9
+#| fig-height: 4.2
+#| fig-alt: "菲律宾每 1,000 名活产儿中 5 岁以下儿童死亡率估计值及数据提供方给出的年度上下限。上表列出了逐年数值。"
+#| out-width: 100%
+rate_plot(child, bounds = TRUE)
+```
+
+**两人讨论。** 哪一年的点估计值最高？比较首个和最后一个有数据的年份，提供方给出的上下限之间分别相差多少？要把趋势归因于某个干预项目，还需要哪些证据？
+
+## C. 同一个问题，两种方法 {#c-methods .sheet}
+
+完成 C 段。DSIR 返回的**年均下降率**（AARR）为小数。乘以 100 一次，即可表示为每年下降的百分比。正值表示下降，负值表示上升。
+
+```r
+# Practise the syntax on a fictional index.
+index <- c(80, 77, 79, 75)
+DSIR::aarr(2001:2004, index, method = "regression")
+```
+
+对同一组模拟指数试用 `method = "endpoint"`，再换成你选定的年份和未经四舍五入的估计值。设置 `na.rm = FALSE`，避免程序因跳过缺失值而悄悄改变分析时段。
+
+- **回归法**使用选定年份的全部估计值，对其自然对数与年份拟合直线。若斜率为 `b`，年下降率为 `1 - exp(b)`。
+- **端点法**求出从首年估计值变到末年估计值所需的恒定年下降率。它只用到这两个估计值和中间经过的年数。
+
+::: {.exercise}
+**先预测。** 如果只调高时段中间的 2017 年估计值，哪种方法的结果会变？先写下理由，再用副本验证。
+:::
+
+## D. 独立验算并写下结论 {#d-check}
+
+在 D 段中自行验算。比较整个时段的累计下降幅度与年下降率。
+
+1. 计算首尾两个年份之间实际经过了多少年。
+2. 求出每年保持不变的乘数，使首年值经过相应年数后变为末年值。
+3. 将乘数换算为下降率。与端点法未经四舍五入的结果比较。写一条 R 检查语句，结果不一致时停止运行。
+
+::: {.exercise}
+**第一小时提交内容。** 第一句写明国家、时段、指标、单位、方法和年度结果。第二句说明数据可用性或不确定性。另起一行注明来源。和同伴交换，逐项核对数字。
+:::
+
+::: {.paper-only}
+### 分析结果 {#findings}
+
+回归法年均下降率
+
+端点法年均下降率
+
+累计下降幅度
+
+解释和局限
+
+来源
+:::
+
+## 拓展练习 {#extended .sheet}
+
+### E. 记录为零就是缺失吗？ {#e-zero}
+
+运行 `lab.R` 的 E 段。老挝的数据给出了第二剂含麻疹成分疫苗（MCV2）的接种覆盖率，以百分比表示。
+
+| 年份 | MCV2 接种覆盖率 | 数据状态 |
+|:-----|-------------:|:-------------|
+| 2015 | NA | 缺失 |
+| 2016 | NA | 缺失 |
+| 2017 | 0% | 有数据 |
+| 2024 | 54% | 有数据 |
+| 2025 | 58% | 有数据 |
+
+::: {.source}
+选自世界卫生组织和联合国儿童基金会的国家免疫接种覆盖率估计（WUENIC，2025 年修订版）。2026 年 12 月 19 日经 UNICEF 数据仓库获取，许可为 [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)。
+:::
+
+1. 哪几行是缺失值？哪一行记录为零？制表时怎样保留这个区别？
+2. 计算 2024 年至 2025 年的百分点变化和相对变化。如果改从 2017 年算起，两种变化都能计算吗？
+3. 在解释记录中的零之前，列出一个需要向数据提供方确认的问题。
+
+### F. 改变分析时段会怎样？ {#f-period}
+
+在 F 段中，分别使用所选完整时段和最后五个连续年份的估计值，比较菲律宾的回归法年均下降率。**先说明**选择两个时段的理由，再计算。列出每次拟合用到的观测值。
+
+### G. 核查 AI 给出的说法 {#g-ai}
+
+下面是为练习虚构的一段话。评估它时无需 AI 账号或网络连接。
+
+> “2015 年至 2025 年，菲律宾 5 岁以下儿童死亡人数每年都以恒定的速度下降，原因是疫苗接种覆盖率提高了。”
+
+找出至少四个问题，依据课堂数据改写这段话。每处修改都要给出可复现的核查方法。请勿把个人记录或内部文件上传到 AI 工具。
+
+::: {.paper-only}
+### 核查记录 {#checks}
+
+百分点变化
+
+改变时段的影响
+
+虚构说法中的问题
+:::
+
+## 个人作业 {#assignment .sheet}
+
+编辑请你为**越南**做同样的分析。请从 [assignment.R](assignment.R) 开始，保留原始数据快照。
+
+1. 读取 `VNM`，选择全国 5 岁以下儿童死亡率序列，记录完整文件中所有缺失年份。
+2. 使用指定时段。若教师未另行指定，采用 2015–2024 年。确认每年恰有一个正的估计值。报告首尾两年的数值和单位。
+3. 用 DSIR 分别计算回归法和端点法的年均下降率。两者都用百分比表示，保留两位小数。
+4. 不调用 `aarr()`，独立验算端点法，在四舍五入之前比较小数结果。在提交的脚本中包含核查语句。
+5. 将显示提供方年度上下限的图另存为新文件。使用唯一文件名，明确设置宽 9 英寸、高 5 英寸。
+6. 写一段不超过 75 个词的简短解释，说明两种方法为何可能给出不同结果。写明一项局限，并另起一行标注来源、获取日期和许可。
+
+**提交**可运行的 R 脚本、PNG 图片和解释段落，注明 DSIR 版本。同伴应能用本工具包在新的 R 会话中运行代码，得到相同结果。
+
+| 评分项目 | 分值 |
+|:-----------|-------:|
+| 国家、序列、年份核查和单位正确 | 4 |
+| 两种 AARR 方法及换算正确 | 4 |
+| 独立验算和一致性核查 | 3 |
+| 图中标明单位及上下限 | 3 |
+| 解释、局限和数据来源 | 4 |
+| 脚本可复现且注明包版本 | 2 |
+| **总分** | **20** |
+
+## 来源与再利用 {#sources}
+
+- [UN IGME 的 5 岁以下儿童死亡率数据](https://data.unicef.org/resources/dataset/under-five-mortality-data/)，经 UNICEF 数据仓库获取，序列代码为 `CME_MRY0T4`。练习要求绘制全国估计值并计算趋势。
+- [世界卫生组织和联合国儿童基金会免疫接种估计](https://data.unicef.org/resources/dataset/immunization/)，经 UNICEF 数据仓库获取，序列代码为 `IM_MCV2`。练习选取五个年份比较覆盖率。
+- 两份数据均于 2026 年 12 月 19 日获取，沿用 [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) 许可条款。请保留原署名并说明所做的修改。文件中的其他序列见[数据说明](../profile/DATA-SOURCES.md)。
+- 运行 `help("aarr", package = "DSIR")` 查看方法定义，运行 `citation("DSIR")` 获取软件引用信息。
