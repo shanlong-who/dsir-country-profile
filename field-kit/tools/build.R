@@ -104,7 +104,7 @@ build_kit <- function(output, use.pages = FALSE) {
     final <- file.path(out, "distribution", "DSIR-Field-Kit")
     copy_set(kit, final, c(inputs, outputs))
     hash_list(final)
-    zip_set(dirname(final), basename(final), file.path(out, "DSIR-Field-Kit-1.0-Public.zip"))
+    zip_set(dirname(final), basename(final), file.path(out, "DSIR-Field-Kit-1.0.1-Public.zip"))
   })
   message("Ready in ", out)
   invisible(out)

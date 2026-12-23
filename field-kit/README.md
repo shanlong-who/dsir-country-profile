@@ -1,6 +1,6 @@
 # DSIR Field Kit
 
-[Open the public kit](https://shanlong-who.github.io/dsir-country-profile/field-kit/) or [download the offline edition](https://github.com/shanlong-who/dsir-country-profile/releases/download/field-kit-v1.0.0/DSIR-Field-Kit-1.0-Public.zip). Extract the whole archive and open START.html in a browser. Keep the folders together. This edition covers 2015–2025. The last observation varies by indicator and country. The HTML pages, slides, handouts and precomputed answers work locally without R, a server or an account.
+[Open the public kit](https://shanlong-who.github.io/dsir-country-profile/field-kit/) or [download the offline edition](https://github.com/shanlong-who/dsir-country-profile/releases/download/field-kit-v1.0.1/DSIR-Field-Kit-1.0.1-Public.zip). Extract the whole archive and open START.html in a browser. Keep the folders together. This edition covers 2015–2025. The last observation varies by indicator and country. The HTML pages, slides, handouts and precomputed answers work locally without R, a server or an account.
 
 ## Choose a task
 

@@ -1,6 +1,6 @@
 # Teaching under-five mortality with DSIR
 
-Start with [the workshop deck](https://shanlong-who.github.io/dsir-country-profile/field-kit/teach/workshop.html) and [the student workbook](https://shanlong-who.github.io/dsir-country-profile/field-kit/teach/student.html). Use the arrow keys to move through the deck. The 60-minute class ends on slide 10. The 180-minute class continues through slide 19. [The instructor guide](https://shanlong-who.github.io/dsir-country-profile/field-kit/teach/instructor.html) gives both schedules. Offline, open `workshop.html`, `student.html` and `instructor.html` in the extracted `teach` folder.
+Start with [the workshop deck](https://shanlong-who.github.io/dsir-country-profile/field-kit/teach/workshop.html) and [the student workbook](https://shanlong-who.github.io/dsir-country-profile/field-kit/teach/student.html). Scroll vertically on a phone. On a computer, use the arrow keys. The 60-minute class ends on slide 10. The 180-minute class continues through slide 19. [The instructor guide](https://shanlong-who.github.io/dsir-country-profile/field-kit/teach/instructor.html) gives both schedules. Offline, open `workshop.html`, `student.html` and `instructor.html` in the extracted `teach` folder.
 
 ## Classroom setup
 
