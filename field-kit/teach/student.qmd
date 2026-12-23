@@ -1,0 +1,229 @@
+---
+title: "How did under‑five mortality change?"
+subtitle: "DSIR workshop for students"
+lang: en
+format:
+  html:
+    theme: none
+    css: paper.css
+    embed-resources: true
+    toc: false
+    code-copy: false
+    anchor-sections: false
+    link-citations: false
+    fig-responsive: true
+execute:
+  echo: false
+  error: false
+  warning: true
+  message: false
+---
+
+
+::: {.lead}
+A colleague needs one sentence on child survival in the Philippines. The file has a row for 2025. Can the sentence include that year?
+:::
+
+Use the **first hour** to write a defensible claim. In the **three-hour class**, continue through the [extended lab](#extended) and the [individual assignment](#assignment). You can complete the assignment as homework after the short class.
+
+## Get ready
+
+Work in a fresh RStudio session. Extract the whole folder first. Open [lab.R](lab.R) and choose **Session**, then **Set Working Directory** and **To Source File Location**. The working directory should end in `teach`. Keep `profile` next to it.
+
+Install the packages once while online if you need them. The class then runs offline. DSIR 1.0.0 is sufficient.
+
+```r
+install.packages(c("DSIR", "digest", "ggplot2"))
+```
+
+Run one block at a time with **Ctrl + Enter** or **Cmd + Enter**. Save your work in a personal copy. You will use [data.R](data.R) for the checks and plots. The [source register](../profile/data/sources.csv) and [data notes](../profile/DATA-SOURCES.md) describe the unchanged inputs.
+
+**Working without R today?** Use the printed table and figure below. Write out the checks and calculate the endpoint result with a calculator. Mark the programming tasks as pending until you run the script.
+
+## A. Which years have estimates?
+
+Run block A in `lab.R`. The function `read_country()` checks the country file against its SHA-256 checksum and the source register. `select_series()` keeps a single indicator and checks for one row per year.
+
+```r
+source("data.R", encoding = "UTF-8")
+phl <- read_country("PHL")
+child <- select_series(phl, "CME_MRY0T4")
+child[c("year", "estimate", "availability")]
+```
+
+The [under-five mortality rate](https://data.unicef.org/topic/child-survival/under-five-mortality/) expresses the probability of dying before age five per 1,000 live births. This national series covers both sexes and all wealth groups.
+
+::: {.paper-only}
+### Your analysis notes
+
+Country and national population
+
+Indicator and denominator
+
+Data producer and retrieval date
+:::
+
+::: {.chart-start}
+```{r}
+#| label: classroom-data
+library(DSIR)
+library(ggplot2)
+library(knitr)
+source("data.R", encoding = "UTF-8")
+phl <- read_country("PHL")
+child <- select_series(phl, "CME_MRY0T4")
+printed <- data.frame(Year = child$year,
+                      Estimate = ifelse(is.na(child$estimate), "NA",
+                                        sprintf("%.5f", child$estimate)),
+                      Availability = child$availability)
+kable(printed, align = c("l", "r", "l"))
+```
+:::
+
+::: {.source}
+Philippines, per 1,000 live births. Adapted from UN IGME via UNICEF Data Warehouse, 19 December 2026, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). The table rounds estimates for display. Use the CSV precision in R.
+:::
+
+::: {.exercise}
+**Record** the last year with a value, the number of usable estimates and the number of elapsed years. What would change if you replaced `NA` with zero?
+:::
+
+## B. What does the chart leave out?
+
+In block B, replace `integer()` with the longest complete sequence of years you can justify. Each selected year needs one positive estimate. Keep the original file intact.
+
+```r
+x <- mortality_window(child, years)
+rate_plot(x)
+rate_plot(x, bounds = TRUE)
+```
+
+```{r}
+#| label: student-chart
+#| fig-width: 9
+#| fig-height: 4.2
+#| fig-alt: "Philippine under-five estimates and annual provider bounds per 1,000 live births. The table above gives the annual values."
+#| out-width: 100%
+rate_plot(child, bounds = TRUE)
+```
+
+**Discuss in pairs.** Identify the year with the highest point estimate. Compare the width of the provider bounds in the first and last years with data. What evidence would you need to attribute a trend to a programme?
+
+## C. Two methods for one question {.sheet}
+
+Complete block C. DSIR returns the **average annual rate of reduction** (AARR) as a fraction. Multiply by 100 once to express it as a percent per year. A positive value indicates a decline. A negative value indicates growth.
+
+```r
+# Practise the syntax on a fictional index.
+index <- c(80, 77, 79, 75)
+DSIR::aarr(2001:2004, index, method = "regression")
+```
+
+Try `method = "endpoint"` on the same index. Then use your selected years and unrounded estimates. Set `na.rm = FALSE` to keep missing inputs from silently changing the period.
+
+- **Regression** fits a straight line to the natural logarithm of all selected annual estimates. If the slope is `b`, the yearly reduction is `1 - exp(b)`.
+- **Endpoint** finds the constant yearly reduction that connects the first estimate to the last. It uses only those two estimates and the elapsed years.
+
+::: {.exercise}
+**Predict** which method will change if you increase a single interior value from 2017. Give a reason before trying it on a copy.
+:::
+
+## D. Check the arithmetic and write the sentence
+
+Complete block D with your own calculation. Compare the reduction across the whole period with the annual rate.
+
+1. Count the elapsed years between the two endpoints.
+2. Find the constant annual factor that would turn the first value into the last over that many years.
+3. Convert the factor to a reduction. Compare your unrounded result with the endpoint method. Include an R check that stops when they disagree.
+
+::: {.exercise}
+**First-hour submission.** Write one sentence naming the country, period, measure, units, method and annual result. Add a second sentence about data availability or uncertainty. Give the source below the sentences. Swap your work with a partner and check every number.
+:::
+
+::: {.paper-only}
+### Your findings
+
+Average annual reduction using regression
+
+Average annual reduction using endpoints
+
+Total reduction
+
+Interpretation and limitation
+
+Source
+:::
+
+## Extended lab {#extended .sheet}
+
+### E. Is a recorded zero a gap?
+
+Run block E in `lab.R`. The Lao PDR series gives coverage of the second dose of a measles-containing vaccine (MCV2), expressed as a percentage.
+
+| Year | MCV2 coverage | Availability |
+|:-----|-------------:|:-------------|
+| 2015 | NA | Missing |
+| 2016 | NA | Missing |
+| 2017 | 0% | Available |
+| 2024 | 54% | Available |
+| 2025 | 58% | Available |
+
+::: {.source}
+Selected years from the WHO/UNICEF estimates of national immunization coverage (WUENIC), 2025 revision, via UNICEF Data Warehouse. Accessed 19 December 2026, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/).
+:::
+
+1. Which rows record missing values? Which row has a recorded zero? How would you preserve this distinction in a table?
+2. Calculate the percentage-point change and the relative change from 2024 to 2025. Could you repeat both calculations from 2017?
+3. Identify one question for the producer before interpreting the recorded zero.
+
+### F. What happens if the window changes?
+
+In block F, compare the Philippine regression AARR over your full period and its last five consecutive estimates. Justify the two windows **before** calculating. Name the observations in each fit.
+
+### G. Check an AI claim
+
+Assess this invented statement for the exercise. No AI account or network connection is needed.
+
+> “From 2015 through 2025, under-five deaths in the Philippines fell at a constant rate every year because vaccination coverage increased.”
+
+Identify at least four problems. Rewrite the claim using the class data. Give a reproducible check for each correction. Keep individual records and internal files out of AI tools.
+
+::: {.paper-only}
+### Your checks
+
+Percentage-point change
+
+Effect of changing the period
+
+Problems in the invented statement
+:::
+
+## Individual assignment {#assignment .sheet}
+
+An editor has asked for the same analysis for **Viet Nam**. Use [assignment.R](assignment.R) as a starting point. Keep the original snapshots unchanged.
+
+1. Read `VNM`, select the national under-five mortality series and document any gaps in the full file.
+2. Use the assigned period, or 2015–2024 if your instructor gives no other dates. Verify one positive estimate per year. Give the endpoints and their units.
+3. Calculate the regression and endpoint AARR with DSIR. Report both as percentages to two decimal places.
+4. Recompute the endpoint result without `aarr()` and compare the fractions before rounding. Submit the check in your script.
+5. Save a chart with annual provider bounds to a new file. Use a unique filename and an explicit size of 9 by 5 inches.
+6. Write a short interpretation of up to 75 words. Explain why the two methods can give different values. Add a limitation and a separate source line with the access date and licence.
+
+**Submit** the runnable R script, PNG and paragraph. Include your DSIR version. A partner should be able to run your code in a fresh session with the kit and obtain the same results.
+
+| Assessment | Points |
+|:-----------|-------:|
+| Correct country, series, year checks and units | 4 |
+| Both AARR methods and correct conversion | 4 |
+| Independent arithmetic and agreement check | 3 |
+| Chart with labelled units and bounds | 3 |
+| Interpretation, limits and provenance | 4 |
+| Reproducible script and package version | 2 |
+| **Total** | **20** |
+
+## Sources and reuse
+
+- [UN IGME under-five mortality data](https://data.unicef.org/resources/dataset/under-five-mortality-data/) via UNICEF Data Warehouse, series `CME_MRY0T4`. The lab plots national estimates and asks you to compute trends.
+- [WHO/UNICEF immunization estimates](https://data.unicef.org/resources/dataset/immunization/) via UNICEF Data Warehouse, series `IM_MCV2`. The exercise selects five years and compares coverage.
+- Both extracts date from 19 December 2026 and retain [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) terms. Keep the original credits and describe your modifications. For other series in the supplied files, consult the [data notes](../profile/DATA-SOURCES.md).
+- Run `help("aarr", package = "DSIR")` for the method definitions and `citation("DSIR")` for software attribution.

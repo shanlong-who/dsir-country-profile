@@ -1,0 +1,114 @@
+---
+title: "Teaching under-five mortality with DSIR"
+subtitle: "An instructor’s guide for a 60- or 180-minute class"
+lang: en
+format:
+  html:
+    theme: none
+    css: paper.css
+    embed-resources: true
+    toc: false
+    code-copy: false
+    anchor-sections: false
+    link-citations: false
+    fig-responsive: true
+execute:
+  echo: false
+  error: false
+  warning: true
+  message: false
+---
+
+
+::: {.lead}
+Ask learners to check one claim about child mortality before they calculate anything. Both routes use the same first hour. The longer route adds data quality, an AI critique and an independent analysis.
+:::
+
+**Open** the [slides](workshop.html) and [student workbook](student.html) in separate browser tabs. The [lab](lab.R) and [starter assignment](assignment.R) use files on this computer.
+
+## Who can take this class?
+
+The class suits public health analysts and students who can open a script and run a line in R. Pair a beginner with a more experienced learner and switch the keyboard operator after the chart. No previous epidemiology course or AI account is required.
+
+By minute 60, each learner should be able to choose a valid period from an annual grid, check a DSIR result by hand and write a short claim with units. By minute 180, each learner should also distinguish missing from zero, diagnose a misleading generated claim and reproduce a second country analysis.
+
+## Before learners arrive
+
+1. Extract the whole kit. Keep `teach` and `profile` side by side. Open `teach/check.R` in RStudio. In the **Session** menu, choose **Set Working Directory**, then **To Source File Location**.
+2. Install the class packages once while online. If your R library already has compatible versions, skip installation.
+
+```r
+install.packages(c("DSIR", "digest", "ggplot2"))
+```
+
+3. Restart R, confirm `getwd()` ends in `teach`, then run the preflight below in the extracted kit. DSIR 1.0.0 is sufficient. Re-run the check after any upgrade.
+
+```r
+source("check.R", encoding = "UTF-8")
+```
+
+4. Look for **Classroom files and packages are ready**. The check verifies the source register, the country files and the availability of DSIR functions. It makes no API calls.
+5. Open `workshop.html` in a browser and use the arrow keys. Press **Esc** for an overview. The short route ends on slide 10. Use the schedules below for the transitions between group and individual work.
+6. Give students the workbook, starter code and data folders. Test one learner computer without a network connection before class.
+
+**No rendering tools needed for class.** The supplied HTML opens offline. To edit and rebuild, see [the source guide](README.md). Links to publishers need a connection.
+
+### Set the independent task
+
+The default Viet Nam exercise uses 2015–2024. For a graded class you can choose a different start year privately before the lesson. Keep the same end year and check the new window first for at least three consecutive positive estimates. Give learners the dates when they start the task. Ask them to explain the calculation using those dates, so copying a standard report will not complete the exercise.
+
+## First hour {.sheet}
+
+| Minutes | Slides | Instructor action and observable result |
+|:--|:--|:--|
+| 0–5 | 1–3 | Ask whether the 2025 row supports a mortality claim. Take a vote before showing the estimates. Learners identify the event and denominator. |
+| 5–15 | 4 | Run A. Have pairs count rows, estimates and elapsed years separately. One learner reads the source and unit aloud. |
+| 15–26 | 5–6 | Run B. Show the point chart first. Ask how the interpretation changes when you reveal the annual bounds. Ask learners to point to the peak. |
+| 26–39 | 7–8 | Complete C and D. Compare the regression and endpoint rates. Draw one tick mark per selected year and count the spaces. Check the endpoint result from the two unrounded estimates. |
+| 39–50 | 9 | Pairs write the first-hour submission. One person reads the claim while the other verifies source, units, period and method. Switch roles. |
+| 50–60 | 10 | Invite a pair to describe its checks. Each learner submits a corrected sentence, a limitation and a source. Ask how changing a middle year affects the two methods. |
+
+**Quick score, 4 points.** Award one point each for the correct population and unit, a justified period, a correctly labelled annual estimate, and a limitation with a traceable source. If a learner confuses the total and annual reduction, repeat D before assignment.
+
+## Additional two hours
+
+| Minutes | Slides | Instructor action and observable result |
+|:--|:--|:--|
+| 60–70 | 10 | Take a break. Leave the exit question on screen. |
+| 70–85 | 11–12 | Run E for Lao PDR. Ask pairs to distinguish 2015, 2016 and 2017, then compute the change from 2024 to 2025. |
+| 85–100 | 13–14 | Agree on a shorter window before calculating. Complete F. Ask which years changed and which method stayed fixed. |
+| 100–112 | 15 | Have pairs mark at least four problems in the invented AI response. Ask them to point to specific rows or calculations. |
+| 112–142 | 16 | Give each learner [assignment.R](assignment.R). Work individually on Viet Nam. Reserve ten minutes for the paragraph and figure. |
+| 142–157 | 17 | Swap scripts. Partners restart R and reproduce both percentages. Ask them to compare the unrounded endpoint checks. |
+| 157–172 | 18 | Invite pairs to explain any difference in their calculations. Use the [assignment criteria](student.html#assignment) to agree on revisions. |
+| 172–180 | 19 | Each learner names a check they will repeat before updating a country report. Collect the script, figure and paragraph. |
+
+## When a result looks wrong {.sheet}
+
+| Symptom | Recovery |
+|:--|:--|
+| R cannot find `data.R` | Reopen `lab.R` from the extracted `teach` directory and reset the working directory to its location. |
+| R cannot find a package | Use a prepared device in pairs. Continue with the workbook while the package installs. |
+| Checksum or source mismatch | Restore the original CSV, its checksum and the register from a clean kit. Never resave the CSV in a spreadsheet or rewrite its checksum to bypass the check. |
+| “Choose an explicit period” | Display the whole series with its availability field. Ask learners to identify the first and last eligible records and any gaps between them. |
+| A result differs by a factor of 100 | Inspect the raw `aarr()` result. Multiply the fraction by 100 once for display. |
+| The endpoint differs slightly | Use the full CSV precision. Count elapsed years. Compare fractions before rounding. |
+| A classroom computer has no R | Use the table and figures in the workbook, calculate the endpoint rate and critique the AI sentence. Assess code only after a later run on an equipped device. |
+
+### Extend the exercise in the full kit
+
+In the full kit, open the `profile` folder and its terminal. Use `Rscript run.R PHL offline` only after the reporting environment is ready. Compare the latest under-five year, provider and unit to the classroom output. An annual rate can differ when another report uses a different time window or method.
+
+For a later online refresh, record the query date and source version. Reconcile any changes to historical estimates before claiming a trend has changed. Retain both extracts. Never compare a live result with these classroom numbers as if they were independent evidence.
+
+**AI check.** Open `assistant/guide.html` and choose the Philippines under-five mortality example. Match the years, source and population to the lab. Ask learners to justify a reporting period using the availability field. Check the units before comparing their results with an AI claim.
+
+### Optional activities for other classes
+
+- For beginners, practise checking a table in [cataScience](https://shanlong-who.github.io/cata/?lang=en) before working with mortality estimates.
+- In a graphics course, explore [ggforma](https://shanlong-who.github.io/ggforma/) for multilingual chart labels. Keep units and source credits visible in each language.
+- To discuss counts, open the separate [exmort example](https://shanlong-who.github.io/excess-mortality/) with monthly registered deaths. It requires a different series from the annual under-five probabilities used here.
+
+### Reuse and sources
+
+This workshop uses national aggregate estimates only. Keep the embedded data credits, [source register](../profile/data/sources.csv) and [data notes](../profile/DATA-SOURCES.md) with any adaptation. The examples use the UNICEF Data Warehouse extracts dated 19 December 2026, including UN IGME mortality and the 2025 revision of WHO/UNICEF immunization estimates. Learners select and chart observations and compute descriptive trends. The [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) terms apply to these series. Other series retain separate terms.

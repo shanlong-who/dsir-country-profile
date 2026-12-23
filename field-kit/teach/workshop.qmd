@@ -1,0 +1,372 @@
+---
+pagetitle: "DSIR workshop on under-five mortality"
+lang: en
+format:
+  revealjs:
+    theme: simple
+    css: slides.css
+    embed-resources: true
+    width: 1280
+    height: 720
+    slide-level: 2
+    center: false
+    margin: 0.02
+    slide-number: c
+    transition: none
+    background-transition: none
+    controls: false
+    progress: false
+    menu: false
+    code-copy: false
+    code-overflow: wrap
+    navigation-mode: linear
+    auto-stretch: false
+    preview-links: false
+execute:
+  echo: false
+  error: false
+  message: false
+  warning: true
+---
+
+## How did [under-five]{.together} mortality change? {.cover data-background-color="#102f3f"}
+
+::: {.intro}
+DSIR workshop
+:::
+
+A country analysis in R\
+Philippines
+
+```{r}
+#| label: opening-map
+#| results: asis
+library(DSIR)
+library(ggplot2)
+source("data.R", encoding = "UTF-8")
+paths <- readLines("../profile/assets/outlines.tsv")
+outline <- substring(paths[startsWith(paths, "PHL\t")], 5)
+stopifnot(length(outline) == 1L, grepl("^[MZL0-9,. ]+$", outline))
+cat(sprintf('<svg class="country" viewBox="49 0 182 212" role="img" aria-label="Outline of the Philippines"><path d="%s" fill="#eaf5f2" fill-rule="evenodd"/></svg>\n', outline))
+child <- select_series(read_country("PHL"), "CME_MRY0T4")
+class_plot <- function(bounds) {
+  rate_plot(child, bounds = bounds, base.size = 16) +
+    labs(title = NULL, subtitle = NULL, caption = NULL) +
+    theme(axis.text = element_text(family = "sans", size = 15))
+}
+```
+
+## Which year can you report?
+
+::: {.lead}
+An editor asks for the change since 2015. The last row in the file says 2025. What would you check first?
+:::
+
+::::: {.columns}
+::: {.column}
+### First hour
+
+Choose the analysis period, calculate the annual reduction and defend one sentence about the Philippines.
+:::
+
+::: {.column}
+### Extended lab
+
+Check an AI claim and repeat the analysis for Viet Nam.
+:::
+:::::
+
+::: {.question}
+Open the workbook and run block A in `lab.R`.
+:::
+
+## What does the rate measure?
+
+::: {.problem}
+Under-five mortality measures the probability that a newborn dies before age five, expressed per **1,000 live births**.
+:::
+
+The national series covers both sexes and all wealth groups. UN IGME produces the estimates. The class uses the UNICEF Data Warehouse extract.
+
+::: {.source}
+UNICEF Data, Under-five mortality. UN IGME national estimates, accessed 19 December 2026.
+:::
+
+## Which years have usable estimates?
+
+Run block A. Inspect the complete Philippine series in the workbook and compare it with the source file.
+
+```r
+phl <- read_country("PHL")
+child <- select_series(phl, "CME_MRY0T4")
+child[c("year", "estimate", "availability")]
+```
+
+Which period can you defend? Enter your chosen sequence of years in block B and run it.
+
+::: {.question}
+Count the annual estimates. How many years elapsed?
+:::
+
+::: {.source}
+UN IGME via UNICEF Data Warehouse, 19 December 2026. CC BY 3.0 IGO.
+:::
+
+## How does the series change over time?
+
+::: {.compact}
+Philippines, under-five mortality per 1,000 live births. Point estimates only.
+:::
+
+```{r}
+#| label: point-estimates
+#| fig-width: 10.5
+#| fig-height: 3.7
+#| fig-alt: "Annual Philippine under-five mortality estimates. The workbook provides a table of values and availability for the same years."
+class_plot(FALSE)
+```
+
+::: {.source}
+Adapted from UN IGME via UNICEF Data Warehouse, 19 December 2026. CC BY 3.0 IGO.
+:::
+
+## What changes when you show the bounds?
+
+::: {.compact}
+Philippines, under-five mortality per 1,000 live births with annual bounds.
+:::
+
+```{r}
+#| label: estimate-bounds
+#| fig-width: 10.5
+#| fig-height: 3.7
+#| fig-alt: "Philippine estimates with provider bounds for each available year. Block A lists the lower and upper limits."
+class_plot(TRUE)
+```
+
+::: {.source}
+Adapted from UN IGME via UNICEF Data Warehouse, 19 December 2026. CC BY 3.0 IGO.
+:::
+
+## How can you measure annual change?
+
+DSIR returns the average annual rate of reduction (AARR) as a fraction. Use block C to compare two methods.
+
+::::: {.columns}
+::: {.column}
+### Regression
+
+Fit a straight line to the logarithms of the selected annual estimates.
+:::
+
+::: {.column}
+### Endpoint
+
+Find the constant annual change that connects the first and last estimates.
+:::
+:::::
+
+```r
+# Practise the syntax on a fictional index.
+index <- c(80, 77, 79, 75)
+DSIR::aarr(2001:2004, index, method = "regression")
+```
+
+::: {.question}
+Which inputs must stay the same for a fair comparison?
+:::
+
+::: {.source}
+DSIR 1.0.0, Average Annual Rate of Reduction.
+:::
+
+## Can you verify the endpoint result?
+
+::: {.lead}
+Sketch one tick mark for each year in your analysis. How many intervals connect the first and last estimates?
+:::
+
+1. Divide the last estimate by the first. Use the unrounded values.
+2. Find the yearly factor that reproduces that ratio over the elapsed time.
+3. Convert it to an annual reduction. Compare it with the DSIR result before rounding.
+
+::: {.question}
+How does the annual rate differ from the total change?
+:::
+
+## Write the sentence an editor can check {.sea data-background-color="#006c69"}
+
+::: {.problem}
+How did estimated under-five mortality change in the Philippines?
+:::
+
+Name the years and the unit. Choose a method and report its annual reduction. Add one limitation and a source line.
+
+::: {.question}
+Swap drafts. Can your partner trace each number?
+:::
+
+## Could someone else check your claim?
+
+::: {.lead}
+Read your two sentences aloud. Ask a partner to locate the source and explain what your annual rate means.
+:::
+
+Name one limitation that could affect how a reader uses this result.
+
+::: {.question}
+What would happen to each method if only the 2017 value rose?
+:::
+
+Submit your revised sentences with a source line.
+
+## Is a recorded zero a gap?
+
+::: {.compact}
+Lao PDR, second dose of a measles-containing vaccine (MCV2). Selected years.
+:::
+
+| Year | Coverage | Availability |
+|:--|--:|:--|
+| 2015 | NA | Missing |
+| 2016 | NA | Missing |
+| 2017 | 0% | Available |
+| 2024 | 54% | Available |
+| 2025 | 58% | Available |
+
+Run block E. What can you say about 2017 from this file alone?
+
+::: {.source}
+Adapted from WHO/UNICEF WUENIC, 2025 revision, via UNICEF Data Warehouse. CC BY 3.0 IGO.
+:::
+
+## What does a change in coverage mean?
+
+::: {.lead}
+Compare the 2024 and 2025 MCV2 estimates for Lao PDR.
+:::
+
+::::: {.columns}
+::: {.column}
+### Percentage points
+
+How far apart are the two percentages?
+:::
+
+::: {.column}
+### Relative change
+
+What is the change as a percentage of the starting level?
+:::
+:::::
+
+::: {.question}
+Could you repeat both calculations with 2017 as your starting year? What would you ask the data producer?
+:::
+
+::: {.source}
+WHO/UNICEF WUENIC, 2025 revision, via UNICEF Data Warehouse. CC BY 3.0 IGO.
+:::
+
+## Which years fit the question?
+
+::: {.lead}
+An editor asks about recent change in Philippine under-five mortality. Decide which period best fits that question.
+:::
+
+Compare your entire study period with the five most recent consecutive estimates. Use the same regression method for both.
+
+::: {.question}
+Write down your reason for each start year before you calculate the two rates in block F.
+:::
+
+::: {.source}
+DSIR 1.0.0, Average Annual Rate of Reduction.
+:::
+
+## Which observations influence each fit?
+
+::: {.lead}
+Show the two periods on your chart. Mark the estimates the two calculations share.
+:::
+
+::::: {.columns}
+::: {.column}
+### Full period
+
+Which years matter most to your interpretation of the full series?
+:::
+
+::: {.column}
+### Recent period
+
+Which observations drop out of this fit? What changes in your interpretation?
+:::
+:::::
+
+::: {.question}
+What would you tell a reader who sees a different rate in another report?
+:::
+
+## Would you publish this AI claim?
+
+[Invented statement for the exercise]{.aside-label}
+
+::: {.problem}
+“From 2015 through 2025, under-five deaths in the Philippines fell at a constant rate every year because vaccination coverage increased.”
+:::
+
+Find at least four problems. Show the row, calculation or study limitation behind each correction.
+
+## Repeat the analysis for Viet Nam
+
+Open `assignment.R`. Use your assigned years or the workbook default.
+
+1. Confirm the country, unit and availability of annual estimates.
+2. Calculate both rates and verify the endpoint independently.
+3. Plot annual estimates with the provider bounds.
+4. Write up to 75 words plus a separate source line.
+
+::: {.question}
+Submit a runnable R script, a PNG and your paragraph.
+:::
+
+## Can a partner reproduce your numbers?
+
+::: {.lead}
+Trade scripts. Read the code before running it. Start a fresh R session in the `teach` folder.
+:::
+
+1. Check that the script reads the intended local files and writes only to a new output path.
+2. Recalculate both percentages. Compare unrounded fractions in the endpoint check.
+3. Match the years and units in the figure to the text.
+
+::: {.question}
+If results differ, identify the first step where they diverge.
+:::
+
+## How would you explain the two rates?
+
+::: {.lead}
+Present your Viet Nam calculation to a partner. Identify the method behind each percentage.
+:::
+
+1. Which rows influenced each rate?
+2. Where does your script check the endpoint result?
+3. What do the annual bounds tell you? What remains uncertain?
+
+::: {.question}
+Revise the paragraph so a reader can trace each number.
+:::
+
+## Before the next country report {.sea data-background-color="#102f3f"}
+
+::: {.problem}
+Which check will you repeat before you update a health indicator?
+:::
+
+Choose a country and name the series. State the period you can support, the method you will use and one claim the data cannot establish.
+
+::: {.question}
+Save your script with the source and retrieval date.
+:::

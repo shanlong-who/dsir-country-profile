@@ -17,11 +17,50 @@ codes <- c("PHL", "LAO", "VNM", "PRK")
 pages <- c(paste0(prefixes, "index.html"), "source.html", "data.html",
            paste0("reports/", codes, ".html"))
 urls <- paste0(base.url, sub("index.html$", "", pages))
+expected.pages <- pages
+kit.site <- file.path(site, "field-kit")
+if (dir.exists(kit.site)) {
+  country.codes <- DSIR::who_countries$iso3
+  files <- c("index.html", "health.html", "sdg.html", "mortality.html")
+  report.pages <- unlist(lapply(country.codes, function(id) file.path("reports", id, files)))
+  public <- c("index.html", "atlas.html", "reports/index.html", report.pages,
+              "teach/workshop.html", "teach/student.html", "teach/instructor.html",
+              "assistant/guide.html")
+  example.ids <- as.vector(outer(codes, c("mcv2","dtp3","u5mr","nmr","tb"), paste, sep = "-"))
+  # The original checkout may use CRLF. The distributed source retains its reviewed bytes.
+  template <- file.path(kit.site, "profile/assets/report.html")
+  stopifnot(snapshot_hash(template) == snapshot_hash("field-kit/profile/assets/report.html"),
+            identical(readLines(template, encoding = "UTF-8"), readLines("assets/report.html", encoding = "UTF-8")))
+  local <- c("START.html", "profile/assets/report.html", "assistant/example/answer.html",
+             file.path("assistant/library", example.ids, "answer.html"))
+  expected.pages <- c(pages, file.path("field-kit", c(public, local)))
+  urls <- c(urls, paste0(base.url, "field-kit/", sub("index[.]html$", "", public)))
+  stopifnot(length(country.codes) == 194L, length(public) == 783L,
+            length(urls) == 792L, length(expected.pages) == 815L)
+  for (path in c("index.html", "atlas.html", "reports/index.html", report.pages)) {
+    page <- read_html(file.path(kit.site, path), encoding = "UTF-8", options = c("HUGE", "NONET"))
+    canonical <- xml_attr(xml_find_all(page, "//link[@rel='canonical']"), "href")
+    expected <- paste0(base.url, "field-kit/", sub("index[.]html$", "", path))
+    stopifnot(identical(canonical, expected),
+              identical(xml_attr(xml_find_all(page, "//meta[@property='og:url']"), "content"), expected),
+              identical(xml_attr(xml_find_all(page, "//meta[@property='og:title']"), "content"),
+                        xml_text(xml_find_all(page, "//head/title"))),
+              length(xml_find_all(page, "//meta[@name='description']")) == 1L)
+  }
+  for (i in 1:3) {
+    doc <- read_html(file.path(site, pages[i]), encoding = "UTF-8")
+    href <- xml_attr(xml_find_all(doc, "//main//a[@hreflang='en']"), "href")
+    stopifnot(sum(href == if (i == 1) "field-kit/" else "../field-kit/") == 1L)
+  }
+  stopifnot(snapshot_hash(file.path(kit.site, "START.html")) ==
+            snapshot_hash(file.path(kit.site, "index.html")))
+  message("Verified 194 country sets, teaching and assistant routes, site map and search metadata.")
+}
 map <- read_xml(file.path(site, "sitemap.xml"), options = "NONET")
 locations <- xml_text(xml_find_all(map, "//s:url/s:loc",
   ns = c(s = "http://www.sitemaps.org/schemas/sitemap/0.9")))
 stopifnot(project$url == base.url, !anyDuplicated(locations), setequal(locations, urls),
-          setequal(list.files(site, pattern = "[.]html$", recursive = TRUE), pages))
+          setequal(list.files(site, pattern = "[.]html$", recursive = TRUE), expected.pages))
 
 # Real hrefs are relative in the offline copy. Search metadata always uses public URLs.
 check_link <- function(href, file) {
