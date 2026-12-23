@@ -21,6 +21,8 @@ files <- c("START.html", "atlas.html", "reports/index.html", expected,
   "assistant/guide.html", "assistant/example/answer.html",
   list.files("assistant/library", pattern = "answer.html$", recursive = TRUE, full.names = TRUE))
 stopifnot(length(files) == 804)
+files <- c(files, "index.html")
+files <- c(files, file.path("zh", files), file.path("fr", files))
 external <- character()
 links <- 0
 anchors <- new.env(parent = emptyenv())
